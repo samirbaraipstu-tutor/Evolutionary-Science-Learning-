@@ -1,0 +1,2315 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>শিক্ষাঙ্গন | Shikkhangan — Courses &amp; Quiz</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Hind Siliguri & Noto Sans Bengali -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        // Tailwind CSS custom configuration for Bangla typography and educational palette
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Hind Siliguri"', '"Noto Sans Bengali"', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        },
+                        emerald: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        /* Base typography and smooth scrolling */
+        body {
+            font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+            scroll-behavior: smooth;
+        }
+
+        /* Subtle entrance animation for views */
+        .fade-in {
+            animation: fadeIn 0.28s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Custom scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- ==================== NAVIGATION HEADER ==================== -->
+    <header class="bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-2.5 gap-3">
+                <!-- Brand Identity: H1 Title + P Subtitle below H1 -->
+                <div onclick="navigateTo('home')" class="flex items-center gap-3 cursor-pointer group min-w-0">
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-primary-900 to-emerald-600 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform flex-shrink-0">
+                        <i class="fa-solid fa-graduation-cap text-lg sm:text-xl"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <h1 class="text-xl sm:text-2xl font-bold text-primary-900 tracking-tight leading-tight truncate">শিক্ষাঙ্গন</h1>
+                        <p class="text-xs sm:text-sm font-medium text-emerald-700 leading-snug truncate">Shikkhangan — Courses &amp; Quiz</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center space-x-1.5 flex-shrink-0">
+                    <button onclick="navigateTo('home')" id="nav-home" class="nav-btn px-3.5 py-2 rounded-xl text-base font-semibold transition-all flex items-center gap-2 bg-primary-50 text-primary-700">
+                        <i class="fa-solid fa-house text-sm"></i> হোম
+                    </button>
+                    <button onclick="navigateTo('courses')" id="nav-courses" class="nav-btn px-3.5 py-2 rounded-xl text-base font-semibold text-slate-600 hover:bg-slate-100 hover:text-primary-700 transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-book-open text-sm"></i> কোর্স ও টিউটোরিয়াল
+                    </button>
+                    <button onclick="navigateTo('quiz')" id="nav-quiz" class="nav-btn px-3.5 py-2 rounded-xl text-base font-semibold text-slate-600 hover:bg-slate-100 hover:text-primary-700 transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-file-circle-check text-sm"></i> অনলাইন কুইজ
+                    </button>
+                    <button onclick="navigateTo('dashboard')" id="nav-dashboard" class="nav-btn px-3.5 py-2 rounded-xl text-base font-semibold text-slate-600 hover:bg-slate-100 hover:text-primary-700 transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-chart-line text-sm"></i> ড্যাশবোর্ড
+                    </button>
+                </nav>
+
+                <!-- Mobile Hamburger Toggle -->
+                <div class="md:hidden flex items-center flex-shrink-0">
+                    <button onclick="toggleMobileMenu()" class="p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 focus:outline-none" aria-label="মেনু খুলুন">
+                        <i id="mobile-menu-icon" class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 px-4 pt-2 pb-4 space-y-1.5 shadow-lg">
+            <button onclick="navigateTo('home'); toggleMobileMenu()" class="w-full text-left px-4 py-3 rounded-xl text-base font-semibold bg-primary-50 text-primary-700 flex items-center gap-3">
+                <i class="fa-solid fa-house w-5"></i> হোম
+            </button>
+            <button onclick="navigateTo('courses'); toggleMobileMenu()" class="w-full text-left px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-slate-50 flex items-center gap-3">
+                <i class="fa-solid fa-book-open w-5"></i> কোর্স ও টিউটোরিয়াল
+            </button>
+            <button onclick="navigateTo('quiz'); toggleMobileMenu()" class="w-full text-left px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-slate-50 flex items-center gap-3">
+                <i class="fa-solid fa-file-circle-check w-5"></i> অনলাইন কুইজ
+            </button>
+            <button onclick="navigateTo('dashboard'); toggleMobileMenu()" class="w-full text-left px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-slate-50 flex items-center gap-3">
+                <i class="fa-solid fa-chart-line w-5"></i> ড্যাশবোর্ড ও ফলাফল
+            </button>
+        </div>
+    </header>
+
+    <!-- ==================== NON-BLOCKING TOAST MESSAGE ==================== -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-xl flex items-center gap-3 border border-slate-700">
+            <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400 text-lg"></i>
+            <span id="toast-msg" class="text-sm font-medium">সম্পন্ন হয়েছে!</span>
+        </div>
+    </div>
+
+    <!-- ==================== MAIN APPLICATION VIEWS ==================== -->
+    <main class="flex-grow">
+
+        <!-- 1. HOME VIEW -->
+        <section id="view-home" class="fade-in">
+            <!-- Hero Banner -->
+            <div class="bg-gradient-to-br from-primary-900 via-primary-800 to-teal-900 text-white relative overflow-hidden">
+                <div class="absolute top-0 right-0 -mt-16 -mr-16 w-72 h-72 bg-emerald-400/15 rounded-full blur-3xl"></div>
+                <div class="absolute bottom-0 left-0 -mb-16 -ml-16 w-72 h-72 bg-blue-400/15 rounded-full blur-3xl"></div>
+
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 relative z-10">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-emerald-300 text-sm font-medium">
+                                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                                বাংলা, ইংরেজি, গণিত, বিজ্ঞান, আইসিটি, কৃষি ও বাংলাদেশ ও বিশ্বপরিচয় পোর্টাল
+                            </div>
+                            <h2 class="text-3xl sm:text-5xl font-bold leading-tight">
+                                সহজ ভাষায় পাঠ শিখুন, <br class="hidden sm:inline">
+                                <span class="text-emerald-400">লাইভ কুইজে নিজেকে যাচাই করুন</span>
+                            </h2>
+                            <p class="text-base sm:text-lg text-blue-100 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                                শিক্ষাঙ্গন (Shikkhangan — Courses &amp; Quiz)-এ বাংলা, ইংরেজি, গণিত, পদার্থ, রসায়ন, জীববিজ্ঞান, উচ্চতর গণিত, আইসিটি, সাধারণ বিজ্ঞান, কৃষি শিক্ষা এবং বাংলাদেশ ও বিশ্বপরিচয়—সব ১১টি বিষয়ের গোছানো টিউটোরিয়াল নোটস ও সময়নির্ভর এমসিকিউ (MCQ) পরীক্ষা রয়েছে।
+                            </p>
+                            <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-2">
+                                <button onclick="navigateTo('courses')" class="px-7 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-lg shadow-lg shadow-emerald-950/30 transition-all flex items-center justify-center gap-2.5">
+                                    <i class="fa-solid fa-play-circle"></i> কোর্স শুরু করুন
+                                </button>
+                                <button onclick="navigateTo('quiz')" class="px-7 py-3.5 rounded-xl bg-white text-primary-900 hover:bg-blue-50 font-semibold text-lg shadow-lg transition-all flex items-center justify-center gap-2.5">
+                                    <i class="fa-solid fa-pen-to-square text-primary-600"></i> কুইজ দিন
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Right Highlights Card -->
+                        <div class="lg:col-span-5">
+                            <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 shadow-2xl space-y-5">
+                                <div class="flex items-center justify-between border-b border-white/15 pb-4">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-11 h-11 rounded-2xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-emerald-300">
+                                            <i class="fa-solid fa-layer-group text-xl"></i>
+                                        </div>
+                                        <div>
+                                            <h3 class="font-bold text-lg text-white">১১টি বিষয়ের পূর্ণাঙ্গ প্রস্তুতি</h3>
+                                            <p class="text-xs text-blue-200">টিউটোরিয়াল + টাইমার কুইজ + ড্যাশবোর্ড</p>
+                                        </div>
+                                    </div>
+                                    <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-semibold">সহজ এডিট</span>
+                                </div>
+
+                                <div class="space-y-3">
+                                    <div class="bg-white/5 rounded-2xl p-3.5 flex items-center gap-3.5 border border-white/10">
+                                        <div class="w-9 h-9 rounded-xl bg-blue-500/30 flex items-center justify-center text-blue-200 font-bold">১</div>
+                                        <div>
+                                            <p class="font-semibold text-sm text-white">ভাষা ও গণিতের স্পষ্ট ধারণা</p>
+                                            <p class="text-xs text-blue-200">বাংলা, ইংরেজি, গণিত ও উচ্চতর গণিতের নোটস</p>
+                                        </div>
+                                    </div>
+                                    <div class="bg-white/5 rounded-2xl p-3.5 flex items-center gap-3.5 border border-white/10">
+                                        <div class="w-9 h-9 rounded-xl bg-emerald-500/30 flex items-center justify-center text-emerald-200 font-bold">২</div>
+                                        <div>
+                                            <p class="font-semibold text-sm text-white">বিজ্ঞান, কৃষি, সমাজ ও আইসিটি পাঠ</p>
+                                            <p class="text-xs text-blue-200">পদার্থ, রসায়ন, জীববিজ্ঞান, সাধারণ বিজ্ঞান, কৃষি শিক্ষা, আইসিটি ও বাংলাদেশ ও বিশ্বপরিচয়</p>
+                                        </div>
+                                    </div>
+                                    <div class="bg-white/5 rounded-2xl p-3.5 flex items-center gap-3.5 border border-white/10">
+                                        <div class="w-9 h-9 rounded-xl bg-amber-500/30 flex items-center justify-center text-amber-200 font-bold">৩</div>
+                                        <div>
+                                            <p class="font-semibold text-sm text-white">তাৎক্ষণিক মূল্যায়ন ও অগ্রগতি</p>
+                                            <p class="text-xs text-blue-200">স্কোর, গ্রেড, ব্যাখ্যা ও লোকাল স্টোরেজ ট্র্যাকিং</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Summary Metrics Bar -->
+                    <div id="home-metrics-bar" class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-12 pt-8 border-t border-white/15">
+                        <!-- Populated dynamically via JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick-Jump Subject Pills on Home -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12">
+                <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+                        <div>
+                            <span class="text-emerald-600 font-semibold text-xs uppercase tracking-wider">দ্রুত বিষয় নির্বাচন</span>
+                            <h3 class="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">১১টি বিষয়ের যেকোনোটিতে সরাসরি যান</h3>
+                        </div>
+                        <button onclick="navigateTo('courses')" class="text-sm font-semibold text-primary-700 hover:text-primary-900 flex items-center gap-1.5">
+                            সকল কোর্স দেখুন <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                    <div id="home-subject-pills" class="flex flex-wrap gap-2.5">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Featured Courses Preview -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+                    <div>
+                        <span class="text-emerald-600 font-semibold text-sm uppercase tracking-wider">নির্বাচিত পাঠ্যক্রম</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">জনপ্রিয় কোর্স ও টিউটোরিয়াল</h2>
+                    </div>
+                    <button onclick="navigateTo('courses')" class="text-primary-600 hover:text-primary-800 font-semibold flex items-center gap-2 self-start sm:self-auto">
+                        সবগুলো কোর্স দেখুন <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <div id="home-featured-courses" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+
+            <!-- Quick Quiz Callout -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+                <div class="bg-gradient-to-r from-emerald-700 to-teal-700 rounded-3xl p-8 sm:p-10 text-white shadow-xl flex flex-col lg:flex-row items-center justify-between gap-8">
+                    <div class="space-y-3 text-center lg:text-left max-w-2xl">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-emerald-100 text-xs font-semibold">
+                            <i class="fa-solid fa-bolt"></i> লাইভ কুইজ পোর্টাল
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-bold">আপনার বিজ্ঞান ও বিবর্তন বিষয়ক প্রস্তুতি যাচাই করুন</h2>
+                        <p class="text-emerald-50 text-base">
+                            বিবর্তনবাদ, জেনেটিক্স ও জীববিজ্ঞান অথবা সাধারণ বিজ্ঞানের কুইজ দিন। সময় শেষ হওয়া বা সাবমিট করার সাথে সাথে নম্বর, গ্রেড ও প্রতিটি প্রশ্নের সঠিক ব্যাখ্যা দেখতে পাবেন।
+                        </p>
+                    </div>
+                    <button onclick="navigateTo('quiz')" class="px-8 py-4 rounded-2xl bg-white text-emerald-800 hover:bg-emerald-50 font-bold text-lg shadow-lg transition-transform hover:scale-105 whitespace-nowrap flex items-center gap-2.5">
+                        <i class="fa-solid fa-stopwatch"></i> কুইজ পোর্টালে যান
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. COURSES & TUTORIALS VIEW -->
+        <section id="view-courses" class="hidden fade-in max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="flex flex-col gap-5 mb-8">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">কোর্স ও টিউটোরিয়াল সমূহ</h2>
+                    <p class="text-slate-600 mt-1">১১টি বিষয় থেকে পছন্দের বিষয় বেছে নিয়ে অধ্যায়ভিত্তিক নোটস পড়ুন ও সম্পন্ন চিহ্নিত করুন</p>
+                </div>
+
+                <!-- Subject Filter Buttons for All 11 Subjects -->
+                <div class="flex flex-wrap gap-2" id="course-filters">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+
+            <div id="courses-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Populated via JS -->
+            </div>
+        </section>
+
+        <!-- 2B. INTERACTIVE LESSON PLAYER VIEW -->
+        <section id="view-lesson-player" class="hidden fade-in max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                <button onclick="closeLessonPlayer()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 font-semibold text-sm shadow-sm transition-all">
+                    <i class="fa-solid fa-arrow-left"></i> সকল কোর্সে ফিরে যান
+                </button>
+                <div class="flex items-center gap-2 text-sm text-slate-500">
+                    <span>কোর্স</span>
+                    <i class="fa-solid fa-chevron-right text-xs"></i>
+                    <span id="player-course-breadcrumb" class="font-semibold text-primary-700">কোর্সের নাম</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Left Sidebar: Lesson Playlist -->
+                <div class="lg:col-span-4 order-2 lg:order-1">
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden sticky top-24">
+                        <div class="p-5 bg-primary-900 text-white">
+                            <span id="player-category-badge" class="inline-block px-2.5 py-0.5 rounded-md bg-white/15 text-xs font-medium mb-2">বিভাগ</span>
+                            <h3 id="player-course-title" class="text-xl font-bold leading-snug">কোর্সের শিরোনাম</h3>
+                            <div class="mt-3 flex items-center justify-between text-xs text-blue-200">
+                                <span id="player-progress-text">সম্পন্ন: ০/৩ পাঠ</span>
+                                <span id="player-progress-percent">০%</span>
+                            </div>
+                            <div class="w-full bg-blue-950 rounded-full h-2 mt-1.5 overflow-hidden">
+                                <div id="player-progress-bar" class="bg-emerald-400 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <div class="p-3 space-y-2" id="lesson-list-container">
+                            <!-- Populated via JS -->
+                        </div>
+
+                        <div class="p-4 bg-emerald-50 border-t border-emerald-100">
+                            <p class="text-xs text-emerald-800 font-medium mb-2.5">পাঠগুলো পড়া শেষ হলে নিজেকে যাচাই করুন:</p>
+                            <button id="player-quiz-btn" class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-file-circle-question"></i> এই বিষয়ের কুইজ দিন
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Main Content: Lecture Preview & Study Notes -->
+                <div class="lg:col-span-8 order-1 lg:order-2 space-y-6">
+                    <!-- Interactive Lecture Preview Card -->
+                    <div class="bg-slate-900 rounded-2xl overflow-hidden shadow-md border border-slate-800 relative">
+                        <div class="aspect-video max-h-[320px] w-full bg-gradient-to-br from-slate-900 via-primary-950 to-slate-900 flex flex-col items-center justify-center p-6 text-center relative">
+                            <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#34d399 1px, transparent 1px); background-size: 20px 20px;"></div>
+
+                            <button onclick="toggleSimulatedVideo()" id="video-play-btn" class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white flex items-center justify-center shadow-lg shadow-emerald-500/30 transition-transform hover:scale-105 z-10 mb-4" aria-label="লেকচার প্লে বা বিরতি">
+                                <i id="video-play-icon" class="fa-solid fa-play text-2xl sm:text-3xl ml-1"></i>
+                            </button>
+                            <h3 id="video-banner-title" class="text-white font-bold text-lg sm:text-xl z-10 max-w-xl">পাঠ ১: লেকচার ওভারভিউ</h3>
+                            <p id="video-status-text" class="text-slate-300 text-xs sm:text-sm mt-1 z-10">লেকচার সেশন শুরু করতে ক্লিক করুন অথবা নিচে গোছানো নোটস পড়ুন</p>
+
+                            <div id="video-sim-bar-wrap" class="hidden w-full max-w-md mt-4 z-10">
+                                <div class="flex justify-between text-[11px] text-emerald-300 mb-1">
+                                    <span>লেকচার সেশন চলছে...</span>
+                                    <span>অডিও/নোটস গাইড সক্রিয়</span>
+                                </div>
+                                <div class="w-full bg-slate-700 h-1.5 rounded-full overflow-hidden">
+                                    <div class="bg-emerald-400 h-1.5 w-2/5 rounded-full animate-pulse"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Structured Bengali Notes Card -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+                        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100 mb-6">
+                            <div>
+                                <span id="lesson-tag" class="text-xs font-bold uppercase tracking-wider text-primary-600 bg-primary-50 px-3 py-1 rounded-full">পাঠ পরিচিতি</span>
+                                <h3 id="lesson-main-title" class="text-2xl font-bold text-slate-900 mt-2">লেসনের শিরোনাম</h3>
+                            </div>
+                            <button onclick="markCurrentLessonComplete()" id="mark-complete-btn" class="px-4 py-2.5 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200 font-semibold text-sm flex items-center gap-2 transition-all">
+                                <i class="fa-regular fa-circle-check"></i> পাঠ সম্পন্ন চিহ্নিত করুন
+                            </button>
+                        </div>
+
+                        <div id="lesson-body-content" class="space-y-5 text-slate-700 leading-relaxed text-base sm:text-[17px]">
+                            <!-- Populated via JS -->
+                        </div>
+
+                        <div class="mt-8 pt-6 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4">
+                            <button onclick="prevLesson()" id="prev-lesson-btn" class="px-5 py-2.5 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 font-semibold text-sm flex items-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed">
+                                <i class="fa-solid fa-chevron-left"></i> পূর্ববর্তী পাঠ
+                            </button>
+                            <button onclick="nextLesson()" id="next-lesson-btn" class="px-5 py-2.5 rounded-xl bg-primary-700 hover:bg-primary-800 text-white font-semibold text-sm flex items-center gap-2">
+                                পরবর্তী পাঠ <i class="fa-solid fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. ONLINE QUIZ PORTAL VIEW -->
+        <section id="view-quiz" class="hidden fade-in max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+
+            <!-- Quiz Topic Selector -->
+            <div id="quiz-selector-screen">
+                <div class="text-center max-w-2xl mx-auto mb-8">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold mb-2">অনলাইন মূল্যায়ন কেন্দ্র</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">বিষয় নির্বাচন করে কুইজ শুরু করুন</h2>
+                    <p class="text-slate-600 mt-2">বাংলা, ইংরেজি, গণিত, পদার্থ, রসায়ন, জীববিজ্ঞান, উচ্চতর গণিত, আইসিটি, সাধারণ বিজ্ঞান, কৃষি শিক্ষা এবং বাংলাদেশ ও বিশ্বপরিচয়—সব ১১টি বিষয়ের সময়নির্ভর এমসিকিউ (MCQ) কুইজ দিন এবং তাৎক্ষণিক ফলাফল ও ব্যাখ্যা দেখুন।</p>
+                </div>
+
+                <!-- Quick-Jump Quiz Filter Tabs -->
+                <div id="quiz-subject-filters" class="flex flex-wrap justify-center gap-2 mb-8">
+                    <!-- Populated via JS -->
+                </div>
+
+                <div id="quiz-topics-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+
+            <!-- Active Quiz Screen -->
+            <div id="quiz-active-screen" class="hidden max-w-3xl mx-auto">
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm mb-6 flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-semibold text-slate-500 block">চলমান পরীক্ষা</span>
+                        <h3 id="active-quiz-title" class="text-lg sm:text-xl font-bold text-primary-900">বিষয়ের নাম</h3>
+                    </div>
+
+                    <div class="flex items-center gap-3 sm:gap-4">
+                        <div class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 font-semibold text-sm">
+                            প্রশ্ন <span id="quiz-q-current" class="text-primary-700 font-bold">১</span> / <span id="quiz-q-total">৫</span>
+                        </div>
+
+                        <div id="quiz-timer-box" class="px-4 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 font-bold text-base flex items-center gap-2">
+                            <i class="fa-regular fa-clock"></i>
+                            <span id="quiz-timer-display">০৩:০০</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="w-full bg-slate-200 h-2.5 rounded-full mb-6 overflow-hidden">
+                    <div id="quiz-progress-bar" class="bg-primary-600 h-2.5 rounded-full transition-all duration-300" style="width: 20%"></div>
+                </div>
+
+                <div class="bg-white rounded-3xl border border-slate-200 shadow-md p-6 sm:p-8">
+                    <div class="flex items-start gap-3.5 mb-6">
+                        <span id="q-number-badge" class="w-9 h-9 rounded-xl bg-primary-100 text-primary-800 font-bold flex items-center justify-center flex-shrink-0 mt-0.5">১</span>
+                        <h3 id="quiz-question-text" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug">
+                            প্রশ্ন এখানে প্রদর্শিত হবে?
+                        </h3>
+                    </div>
+
+                    <div id="quiz-options-container" class="space-y-3.5">
+                        <!-- Options injected via JS -->
+                    </div>
+
+                    <div class="mt-8 pt-6 border-t border-slate-100 flex items-center justify-between gap-3">
+                        <button onclick="prevQuizQuestion()" id="quiz-prev-btn" class="px-5 py-3 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 font-semibold text-sm flex items-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed">
+                            <i class="fa-solid fa-arrow-left"></i> পূর্ববর্তী
+                        </button>
+
+                        <div class="flex items-center gap-3">
+                            <button onclick="nextQuizQuestion()" id="quiz-next-btn" class="px-6 py-3 rounded-xl bg-primary-700 hover:bg-primary-800 text-white font-semibold text-sm flex items-center gap-2">
+                                পরবর্তী <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                            <button onclick="submitQuiz()" id="quiz-submit-btn" class="hidden px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md flex items-center gap-2">
+                                <i class="fa-solid fa-paper-plane"></i> পরীক্ষা জমা দিন
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Instant Quiz Result & Detailed Review -->
+            <div id="quiz-result-screen" class="hidden max-w-4xl mx-auto space-y-8">
+                <div class="bg-white rounded-3xl border border-slate-200 shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-primary-900 to-emerald-800 p-6 sm:p-8 text-white text-center">
+                        <div class="w-16 h-16 rounded-2xl bg-white/15 backdrop-blur-sm mx-auto flex items-center justify-center text-3xl text-emerald-300 mb-3">
+                            <i class="fa-solid fa-trophy"></i>
+                        </div>
+                        <h3 id="result-grade-title" class="text-2xl sm:text-3xl font-bold">অভিনন্দন! চমৎকার ফলাফল</h3>
+                        <p id="result-quiz-subtitle" class="text-blue-100 mt-1">বিষয়: বিবর্তন বিজ্ঞান কুইজ</p>
+                    </div>
+
+                    <div class="p-6 sm:p-8">
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
+                            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                                <span class="text-xs font-semibold text-slate-500 block">প্রাপ্ত নম্বর</span>
+                                <span id="res-score" class="text-2xl sm:text-3xl font-bold text-primary-800 mt-1 block">৪ / ৫</span>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-100">
+                                <span class="text-xs font-semibold text-emerald-700 block">সঠিক উত্তর</span>
+                                <span id="res-correct" class="text-2xl sm:text-3xl font-bold text-emerald-600 mt-1 block">৪টি</span>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-rose-50 border border-rose-100">
+                                <span class="text-xs font-semibold text-rose-700 block">ভুল / উত্তরহীন</span>
+                                <span id="res-wrong" class="text-2xl sm:text-3xl font-bold text-rose-600 mt-1 block">১টি</span>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-blue-50 border border-blue-100">
+                                <span class="text-xs font-semibold text-blue-700 block">শতকরা হার</span>
+                                <span id="res-percent" class="text-2xl sm:text-3xl font-bold text-blue-700 mt-1 block">৮০%</span>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row justify-center gap-4 mt-8">
+                            <button onclick="retakeCurrentQuiz()" class="px-6 py-3 rounded-xl bg-primary-700 hover:bg-primary-800 text-white font-semibold flex items-center justify-center gap-2 shadow-sm">
+                                <i class="fa-solid fa-rotate-right"></i> আবার পরীক্ষা দিন
+                            </button>
+                            <button onclick="resetQuizToSelector()" class="px-6 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-list"></i> অন্য বিষয় বেছে নিন
+                            </button>
+                            <button onclick="navigateTo('dashboard')" class="px-6 py-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-semibold flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-chart-pie"></i> ড্যাশবোর্ডে দেখুন
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <h3 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+                        <i class="fa-solid fa-clipboard-check text-primary-600"></i> উত্তরপত্র পর্যালোচনা ও বাংলা ব্যাখ্যা
+                    </h3>
+                    <div id="result-review-list" class="space-y-4">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. STUDENT PROGRESS DASHBOARD VIEW -->
+        <section id="view-dashboard" class="hidden fade-in max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">শিক্ষার্থী ড্যাশবোর্ড ও অগ্রগতি</h2>
+                    <p class="text-slate-600 mt-1">১১টি বিষয়ের সম্পন্ন করা পাঠ এবং পূর্ববর্তী কুইজের ফলাফলের সারসংক্ষেপ</p>
+                </div>
+                <button onclick="clearStudentProgress()" class="px-4 py-2 rounded-xl bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-200 text-sm font-semibold self-start sm:self-auto flex items-center gap-2">
+                    <i class="fa-solid fa-trash-can"></i> অগ্রগতি রিসেট করুন
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-10">
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex items-center gap-4">
+                    <div class="w-14 h-14 rounded-2xl bg-primary-50 text-primary-700 flex items-center justify-center text-2xl">
+                        <i class="fa-solid fa-book-open-reader"></i>
+                    </div>
+                    <div>
+                        <span class="text-sm font-medium text-slate-500">সম্পন্ন করা লেসন</span>
+                        <div id="dash-completed-lessons" class="text-2xl font-bold text-slate-900 mt-0.5">০ / ২৪টি</div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex items-center gap-4">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-2xl">
+                        <i class="fa-solid fa-file-signature"></i>
+                    </div>
+                    <div>
+                        <span class="text-sm font-medium text-slate-500">অংশগ্রহণকৃত কুইজ</span>
+                        <div id="dash-total-quizzes" class="text-2xl font-bold text-slate-900 mt-0.5">০টি পরীক্ষা</div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex items-center gap-4">
+                    <div class="w-14 h-14 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-2xl">
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <div>
+                        <span class="text-sm font-medium text-slate-500">গড় কুইজ স্কোর</span>
+                        <div id="dash-avg-score" class="text-2xl font-bold text-slate-900 mt-0.5">০%</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                    <h3 class="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-bars-progress text-primary-600"></i> কোর্স ভিত্তিক অগ্রগতি
+                    </h3>
+                    <div id="dash-course-progress-list" class="space-y-4">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                    <h3 class="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-clock-rotate-left text-emerald-600"></i> সাম্প্রতিক পরীক্ষার ফলাফল
+                    </h3>
+                    <div id="dash-quiz-history-list">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-slate-900 text-slate-300 border-t border-slate-800 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-emerald-600 flex items-center justify-center text-white">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <div>
+                        <span class="text-lg font-bold text-white block leading-none">শিক্ষাঙ্গন</span>
+                        <span class="text-xs text-slate-400">Shikkhangan — Courses &amp; Quiz</span>
+                    </div>
+                </div>
+                <div class="flex flex-wrap justify-center gap-6 text-sm">
+                    <button onclick="navigateTo('home')" class="hover:text-white transition-colors">হোম</button>
+                    <button onclick="navigateTo('courses')" class="hover:text-white transition-colors">কোর্সসমূহ</button>
+                    <button onclick="navigateTo('quiz')" class="hover:text-white transition-colors">অনলাইন কুইজ</button>
+                    <button onclick="navigateTo('dashboard')" class="hover:text-white transition-colors">ড্যাশবোর্ড</button>
+                </div>
+                <div class="text-xs text-slate-400 text-center md:text-right">
+                    শিক্ষাঙ্গন • Shikkhangan — Courses &amp; Quiz
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== JAVASCRIPT APPLICATION DATA & LOGIC ==================== -->
+    <script>
+        /**
+         * Ordered list of all 11 subjects for filter tabs, quick-jump pills, and quiz selection.
+         */
+        const subjectsList = [
+            { id: 'bangla', name: 'বাংলা', icon: 'fa-feather-pointed' },
+            { id: 'english', name: 'ইংরেজি', icon: 'fa-language' },
+            { id: 'math', name: 'গণিত', icon: 'fa-calculator' },
+            { id: 'physics', name: 'পদার্থ', icon: 'fa-atom' },
+            { id: 'chemistry', name: 'রসায়ন', icon: 'fa-flask-vial' },
+            { id: 'biology', name: 'জীববিজ্ঞান', icon: 'fa-dna' },
+            { id: 'higher-math', name: 'উচ্চতর গণিত', icon: 'fa-square-root-variable' },
+            { id: 'ict', name: 'আইসিটি', icon: 'fa-laptop-code' },
+            { id: 'general-science', name: 'সাধারণ বিজ্ঞান', icon: 'fa-microscope' },
+            { id: 'agriculture', name: 'কৃষি শিক্ষা', icon: 'fa-seedling' },
+            { id: 'bgs', name: 'বাংলাদেশ ও বিশ্বপরিচয়', icon: 'fa-globe-asia' }
+        ];
+
+        /**
+         * Editable Course & Tutorial Dataset for all 11 subjects.
+         * Edit titles, descriptions, or lesson HTML content directly here.
+         */
+        const coursesData = [
+            {
+                id: 'course-bangla',
+                title: 'বাংলা ব্যাকরণ, ভাষা ও সাহিত্য পাঠ',
+                category: 'bangla',
+                categoryName: 'বাংলা',
+                icon: 'fa-feather-pointed',
+                color: 'emerald',
+                duration: '৩ ঘণ্টা ২০ মিনিট',
+                quizId: 'quiz-bangla',
+                description: 'সাধু ও চলিত ভাষার বৈশিষ্ট্য, সন্ধি, সমাস, কারক-বিভক্তি এবং বাংলা ভাষার ক্রমবিকাশের সহজ টিউটোরিয়াল।',
+                lessons: [
+                    {
+                        id: 'ban-1',
+                        title: 'পাঠ ১: বাংলা ভাষার রূপ ও বিবর্তন',
+                        duration: '১৫ মিনিট',
+                        content: `
+                            <p>বাংলা ভাষা ইন্দো-ইউরোপীয় ভাষা পরিবারের অন্তর্গত। প্রাকৃত ও অপভ্রংশের ধারা পেরিয়ে আনুমানিক হাজার বছর আগে বাংলা ভাষার স্বতন্ত্র রূপ গড়ে ওঠে।</p>
+                            <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 my-4">
+                                <strong class="text-emerald-900">মূল পার্থক্য:</strong> সাধু ভাষা লৈখিক ও গাম্ভীর্যপূর্ণ, আর চলিত ভাষা মুখের প্রচলিত রূপের ওপর ভিত্তি করে গঠিত এবং গতিশীল।
+                            </div>
+                        `
+                    },
+                    {
+                        id: 'ban-2',
+                        title: 'পাঠ ২: সন্ধি ও সমাসের সহজ নিয়ম',
+                        duration: '১৮ মিনিট',
+                        content: `
+                            <p>পাশাপাশি দুটি ধ্বনির বা বর্ণের মিলনকে <strong>সন্ধি</strong> বলে। সন্ধির মূল উদ্দেশ্য উচ্চারণের সাবলীলতা ও স্বাচ্ছন্দ্য আনা।</p>
+                            <p class="mt-2">অন্যদিকে অর্থের সংগতি রেখে দুই বা ততোধিক পদের একপদীকরণকে <strong>সমাস</strong> বলে—যেমন দ্বন্দ্ব, কর্মধারয়, তৎপুরুষ ও বহুব্রীহি সমাস।</p>
+                        `
+                    },
+                    {
+                        id: 'ban-3',
+                        title: 'পাঠ ৩: কারক ও বিভক্তি নির্ণয়',
+                        duration: '১৫ মিনিট',
+                        content: `
+                            <p>বাক্যের মধ্যে নামপদের সাথে ক্রিয়াপদের যে সম্পর্ক, তাকে <strong>কারক</strong> বলে। কারক মোট ৬ প্রকার: কর্তৃ, কর্ম, করণ, সম্প্রদান, অপাদান ও অধিকরণ।</p>
+                        `
+                    }
+                ]
+            },
+            {
+                id: 'course-english',
+                title: 'English Grammar, Tense & Usage',
+                category: 'english',
+                categoryName: 'ইংরেজি',
+                icon: 'fa-language',
+                color: 'blue',
+                duration: '৩ ঘণ্টা ১০ মিনিট',
+                quizId: 'quiz-english',
+                description: 'Parts of Speech, Tenses, Subject-Verb Agreement, Voice, and practical sentence building in simple Bangla guidance.',
+                lessons: [
+                    {
+                        id: 'eng-1',
+                        title: 'পাঠ ১: Parts of Speech ও বাক্যের গঠন',
+                        duration: '১৫ মিনিট',
+                        content: `
+                            <p>একটি অর্থপূর্ণ ইংরেজি বাক্যে শব্দগুলো কাজের ধরন অনুযায়ী <strong>Parts of Speech</strong>-এ বিভক্ত হয়—যেমন Noun, Pronoun, Adjective, Verb, Adverb, Preposition, Conjunction ও Interjection।</p>
+                            <div class="p-4 rounded-xl bg-blue-50 border border-blue-200 my-4">
+                                <strong class="text-primary-900">Structure Tip:</strong> সাধারণ Assertive বাক্যের গঠন হলো <strong>Subject + Verb + Object/Complement</strong>।
+                            </div>
+                        `
+                    },
+                    {
+                        id: 'eng-2',
+                        title: 'পাঠ ২: Tense ও সময়ের সঠিক ব্যবহার',
+                        duration: '১৭ মিনিট',
+                        content: `
+                            <p><strong>Tense</strong> ক্রিয়ার কাল বা সময় নির্দেশ করে। অভ্যাস বা চিরন্তন সত্য বোঝাতে <em>Present Indefinite</em> এবং চলমান কাজ বোঝাতে <em>Present Continuous</em> ব্যবহৃত হয়।</p>
+                        `
+                    },
+                    {
+                        id: 'eng-3',
+                        title: 'পাঠ ৩: Subject-Verb Agreement ও Preposition',
+                        duration: '১৬ মিনিট',
+                        content: `
+                            <p>বাক্যে Subject singular হলে Verb singular এবং Subject plural হলে Verb plural হয়। স্থান, কাল ও দিক বোঝাতে সঠিক <strong>Preposition</strong> ব্যবহার জরুরি।</p>
+                        `
+                    }
+                ]
+            },
+            {
+                id: 'course-math',
+                title: 'গণিত: পাটিগণিত, বীজগণিত ও জ্যামিতি',
+                category: 'math',
+                categoryName: 'গণিত',
+                icon: 'fa-calculator',
+                color: 'amber',
+                duration: '৪ ঘণ্টা',
+                quizId: 'quiz-math',
+                description: 'অনুপাত-সমানুপাত, শতকরা, বীজগণিতীয় সূত্রাবলি, এক চলক সমীকরণ এবং জ্যামিতির মৌলিক উপপাদ্যসমূহ।',
+                lessons: [
+                    {
+                        id: 'mth-1',
+                        title: 'পাঠ ১: শতকরা ও অনুপাত-সমানুপাত',
+                        duration: '১৬ মিনিট',
+                        content: `
+                            <p><strong>শতকরা</strong> হলো এমন একটি ভগ্নাংশ যার হর সর্বদা ১০০। কোনো রাশির শতকরা মান বের করতে ভগ্নাংশটিকে ১০০ দিয়ে গুণ করা হয়।</p>
+                            <p class="mt-2">সমজাতীয় দুটি রাশির একটি অপরটির কত গুণ বা কত অংশ, তা <strong>অনুপাত</strong> দিয়ে প্রকাশ করা হয়।</p>
+                        `
+                    },
+                    {
+                        id: 'mth-2',
+                        title: 'পাঠ ২: বীজগণিতীয় সূত্র ও উৎপাদক',
+                        duration: '১৮ মিনিট',
+                        content: `
+                            <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 my-3">
+                                <strong>প্রয়োজনীয় সূত্র:</strong> $(a + b)^2 = a^2 + 2ab + b^2$ এবং $a^2 - b^2 = (a + b)(a - b)$।
+                            </div>
+                            <p>সূত্র ও মিডল-টার্ম ফ্যাক্টর ব্যবহার করে বীজগণিতীয় রাশির সহজ সমাধান করা যায়।</p>
+                        `
+                    },
+                    {
+                        id: 'mth-3',
+                        title: 'পাঠ ৩: কোণ, ত্রিভুজ ও জ্যামিতির মূলকথা',
+                        duration: '১৫ মিনিট',
+                        content: `
+                            <p>একটি ত্রিভুজের তিন কোণের সমষ্টি সর্বদা $180^\\circ$ বা দুই সমকোণ। সমকোণী ত্রিভুজের ক্ষেত্রে অতিভুজের বর্গ অপর দুই বাহুর বর্গের সমষ্টির সমান।</p>
+                        `
+                    }
+                ]
+            },
+            {
+                id: 'course-physics',
+                title: 'পদার্থ: গতি, বল, শক্তি ও তরঙ্গ',
+                category: 'physics',
+                categoryName: 'পদার্থ',
+                icon: 'fa-atom',
+                color: 'indigo',
+                duration: '৩ ঘণ্টা ৪৫ মিনিট',
+                quizId: 'quiz-physics',
+                description: 'SI একক, গতির সমীকরণ, নিউটনের গতিসূত্র, কাজ-ক্ষমতা-শক্তি এবং তরঙ্গ ও শব্দের সহজ ব্যাখ্যা।',
+                lessons: [
+                    {
+                        id: 'phy-1',
+                        title: 'পাঠ ১: ভৌত রাশি, SI একক ও গতি',
+                        duration: '১৫ মিনিট',
+                        content: `
+                            <p>আন্তর্জাতিক একক পদ্ধতি বা <strong>SI</strong>-তে দৈর্ঘ্যের একক মিটার ($\text{m}$), ভরের একক কিলোগ্রাম ($\text{kg}$) এবং সময়ের একক সেকেন্ড ($\text{s}$)।</p>
+                            <p class="mt-2">সময়ের সাথে বস্তুর অবস্থানের পরিবর্তনকে <strong>গতি</strong> বলে এবং বেগ পরিবর্তনের হারকে <strong>ত্বরণ</strong> ($a = \frac{v - u}{t}$) বলে।</p>
+                        `
+                    },
+                    {
+                        id: 'phy-2',
+                        title: 'পাঠ ২: নিউটনের গতিসূত্র ও বল',
+                        duration: '১৭ মিনিট',
+                        content: `
+                            <p>বাইরে থেকে বল প্রয়োগ না করলে স্থির বস্তু চিরকাল স্থির এবং সচল বস্তু সমবেগে সরলপথে চলতে থাকে—এটি নিউটনের প্রথম সূত্র।</p>
+                            <p class="mt-2">দ্বিতীয় সূত্র অনুযায়ী, বস্তুর ভরবেগের পরিবর্তনের হার প্রযুক্ত বলের সমানুপাতিক ($F = ma$)।</p>
+                        `
+                    },
+                    {
+                        id: 'phy-3',
+                        title: 'পাঠ ৩: কাজ, শক্তি ও তরঙ্গ',
+                        duration: '১৬ মিনিট',
+                        content: `
+                            <p>বস্তুর ওপর বল প্রয়োগে বলের দিকে সরণ ঘটলে <strong>কাজ</strong> হয়। কাজ করার সামর্থ্যকে <strong>শক্তি</strong> বলে, যার SI একক জুল ($\text{J}$)।</p>
+                        `
+                    }
+                ]
+            },
+            {
+                id: 'course-chemistry',
+                title: 'রসায়ন: পরমাণু, পর্যায় সারণি ও বন্ধন',
+                category: 'chemistry',
+                categoryName: 'রসায়ন',
+                icon: 'fa-flask-vial',
+                color: 'teal',
+                duration: '৩ ঘণ্টা ৩০ মিনিট',
+                quizId: 'quiz-chemistry',
+                description: 'পরমাণুর গঠন, ইলেকট্রন বিন্যাস, পর্যায় সারণির ধর্ম, আয়নিক ও সমযোজী বন্ধন এবং রাসায়নিক বিক্রিয়া।',
+                lessons: [
+                    {
+                        id: 'che-1',
+                        title: 'পাঠ ১: পরমাণুর গঠন ও মৌলিক কণিকা',
+                        duration: '১৫ মিনিট',
+                        content: `
+                            <p>পরমাণুর কেন্দ্রে থাকে ধনাত্মক চার্জযুক্ত <strong>প্রোটন</strong> ও চার্জহীন <strong>নিউট্রন</strong>, আর কক্ষপথে ঘোরে ঋণাত্মক চার্জযুক্ত <strong>ইলেকট্রন</strong>।</p>
+                            <p class="mt-2">কোনো পরমাণুর নিউক্লিয়াসে প্রোটন সংখ্যাকে তার <strong>পারমাণবিক সংখ্যা ($Z$)</strong> বলে।</p>
+                        `
+                    },
+                    {
+                        id: 'che-2',
+                        title: 'পাঠ ২: পর্যায় সারণি ও ইলেকট্রন বিন্যাস',
+                        duration: '১৬ মিনিট',
+                        content: `
+                            <p>মৌলসমূহকে তাদের ইলেকট্রন বিন্যাস ও ধর্মের ভিত্তিতে সাজানোর ছককে <strong>পর্যায় সারণি</strong> বলে। একই গ্রুপের মৌলগুলোর বহিঃস্তরের ইলেকট্রন সংখ্যা সাধারণত সমান হয়।</p>
+                        `
+                    },
+                    {
+                        id: 'che-3',
+                        title: 'পাঠ ৩: রাসায়নিক বন্ধন ও বিক্রিয়া',
+                        duration: '১৫ মিনিট',
+                        content: `
+                            <p>ইলেকট্রন আদান-প্রদানের মাধ্যমে <strong>আয়নিক বন্ধন</strong> এবং ইলেকট্রন শেয়ারের মাধ্যমে <strong>সমযোজী বন্ধন</strong> গঠিত হয়। রাসায়নিক বিক্রিয়ায় নতুন ধর্মবিশিষ্ট পদার্থ উৎপন্ন হয়।</p>
+                        `
+                    }
+                ]
+            },
+            {
+                id: 'course-biology',
+                title: 'জীববিজ্ঞান ও বিবর্তন তত্ত্ব',
+                category: 'biology',
+                categoryName: 'জীববিজ্ঞান',
+                icon: 'fa-dna',
+                color: 'emerald',
+                duration: '৪ ঘণ্টা ১০ মিনিট',
+                quizId: 'quiz-biology',
+                description: 'কোষ ও অঙ্গানু, জেনেটিক্স, প্রাকৃতিক নির্বাচন ও বিবর্তনবাদ, জীবাশ্ম এবং বাস্তুতন্ত্রের সমন্বিত পাঠ।',
+                lessons: [
+                    {
+                        id: 'bio-1',
+                        title: 'পাঠ ১: কোষ, DNA ও বংশগতি',
+                        duration: '১৬ মিনিট',
+                        content: `
+                            <p>কোষ জীবদেহের গঠন ও কাজের একক। <strong>DNA</strong> বংশগত বৈশিষ্ট্যের তথ্য বহন করে এবং প্রজন্ম থেকে প্রজন্মান্তরে বৈশিষ্ট্য স্থানান্তরে ভূমিকা রাখে।</p>
+                        `
+                    },
+                    {
+                        id: 'bio-2',
+                        title: 'পাঠ ২: বিবর্তনবাদ, প্রাকৃতিক নির্বাচন ও অভিযোজন',
+                        duration: '১৮ মিনিট',
+                        content: `
+                            <p>দীর্ঘ সময়ে জীবগোষ্ঠীর বংশগত বৈশিষ্ট্যের পরিবর্তনই <strong>জৈব বিবর্তন</strong>। চার্লস ডারউইনের <strong>প্রাকৃতিক নির্বাচন</strong> তত্ত্ব অনুযায়ী পরিবেশের সাথে মানানসই বৈশিষ্ট্যসম্পন্ন জীব টিকে থাকার ও বংশবৃদ্ধির বেশি সুযোগ পায়।</p>
+                            <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 my-3">
+                                <strong>প্রমাণসমূহ:</strong> জীবাশ্ম রেকর্ড, সমসংস্থ অঙ্গ (যেমন মানুষের হাত ও বাদুড়ের ডানা) এবং ভ্রূণতাত্ত্বিক সাদৃশ্য বিবর্তনের ধারণা বুঝতে সাহায্য করে।
+                            </div>
+                        `
+                    },
+                    {
+                        id: 'bio-3',
+                        title: 'পাঠ ৩: বাস্তুসংস্থান ও জীববৈচিত্র্য',
+                        duration: '১৫ মিনিট',
+                        content: `
+                            <p>জীব ও পরিবেশের পারস্পরিক সম্পর্ক নিয়ে <strong>বাস্তুসংস্থান</strong> আলোচনা করে। প্রাকৃতিক ভারসাম্য রক্ষায় জীববৈচিত্র্য অত্যন্ত গুরুত্বপূর্ণ।</p>
+                        `
+                    }
+                ]
+            },
+            {
+                id: 'course-higher-math',
+                title: 'উচ্চতর গণিত: সেট, ফাংশন, দ্বিপদী ও ক্যালকুলাস',
+                category: 'higher-math',
+                categoryName: 'উচ্চতর গণিত',
+                icon: 'fa-square-root-variable',
+                color: 'rose',
+                duration: '৪ ঘণ্টা ২০ মিনিট',
+                quizId: 'quiz-higher-math',
+                description: 'সেট ও ফাংশন, সূচকীয় ও লগারিদমীয় ফাংশন, দ্বিপদী বিস্তৃতি, স্থানাঙ্ক জ্যামিতি ও ক্যালকুলাসের প্রাথমিক ধারণা।',
+                lessons: [
+                    {
+                        id: 'hmt-1',
+                        title: 'পাঠ ১: সেট, ডোমেন ও রেঞ্জ',
+                        duration: '১৭ মিনিট',
+                        content: `
+                            <p>বাস্তব বা চিন্তা জগতের বস্তুর সুনির্দিষ্ট সংগ্রহকে <strong>সেট</strong> বলে। কোনো ফাংশনের স্বাধীন চলক $x$-এর সম্ভাব্য সকল মানের সেটকে <strong>ডোমেন</strong> এবং প্রাপ্ত মানের সেটকে <strong>রেঞ্জ</strong> বলে।</p>
+                        `
+                    },
+                    {
+                        id: 'hmt-2',
+                        title: 'পাঠ ২: দ্বিপদী বিস্তৃতি ও প্যাসকেলের ত্রিভুজ',
+                        duration: '১৮ মিনিট',
+                        content: `
+                            <p>$(a + b)^n$ রাশির বিস্তৃতিতে সহগগুলো বিন্যস্ত করার সহজ জ্যামিতিক ছক হলো <strong>প্যাসকেলের ত্রিভুজ</strong>, যা দ্বিপদী উপপাদ্যের সাথে সম্পর্কিত।</p>
+                        `
+                    },
+                    {
+                        id: 'hmt-3',
+                        title: 'পাঠ ৩: স্থানাঙ্ক জ্যামিতি ও অন্তরক/যোগজের ধারণা',
+                        duration: '১৯ মিনিট',
+                        content: `
+                            <p>কার্তেসীয় স্থানাঙ্ক ব্যবস্থায় দুটি বিন্দু $(x_1, y_1)$ ও $(x_2, y_2)$-এর মধ্যবর্তী দূরত্ব $\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$ সূত্র দিয়ে নির্ণয় করা যায়।</p>
+                        `
+                    }
+                ]
+            },
+            {
+                id: 'course-ict',
+                title: 'আইসিটি: সংখ্যা পদ্ধতি, লজিক গেট ও প্রোগ্রামিং',
+                category: 'ict',
+                categoryName: 'আইসিটি',
+                icon: 'fa-laptop-code',
+                color: 'blue',
+                duration: '৩ ঘণ্টা ৪০ মিনিট',
+                quizId: 'quiz-ict',
+                description: 'বাইনারি, অক্টাল, ডেসিমেল ও হেক্সাডেসিমেল সংখ্যা পদ্ধতি, বুলিয়ান অ্যালজেবরা, লজিক গেট, নেটওয়ার্ক ও প্রোগ্রামিংয়ের মূলকথা।',
+                lessons: [
+                    {
+                        id: 'ict-1',
+                        title: 'পাঠ ১: সংখ্যা পদ্ধতি ও রূপান্তর',
+                        duration: '১৬ মিনিট',
+                        content: `
+                            <p>কম্পিউটার ও ডিজিটাল সিস্টেমে প্রধানত <strong>বাইনারি</strong> (বেস ২: ০, ১), <strong>অক্টাল</strong> (বেস ৮: ০–৭), <strong>ডেসিমেল</strong> (বেস ১০: ০–৯) ও <strong>হেক্সাডেসিমেল</strong> (বেস ১৬: ০–৯, A–F) সংখ্যা পদ্ধতি ব্যবহৃত হয়।</p>
+                        `
+                    },
+                    {
+                        id: 'ict-2',
+                        title: 'পাঠ ২: বুলিয়ান অ্যালজেবরা ও লজিক গেট',
+                        duration: '১৭ মিনিট',
+                        content: `
+                            <p>বুলিয়ান অ্যালজেবরায় চলকের মান কেবল সত্য (1) বা মিথ্যা (0) হতে পারে। মৌলিক লজিক গেট তিনটি: <strong>AND</strong>, <strong>OR</strong> এবং <strong>NOT</strong>।</p>
+                        `
+                    },
+                    {
+                        id: 'ict-3',
+                        title: 'পাঠ ৩: কম্পিউটার নেটওয়ার্ক, ওয়েব ও প্রোগ্রামিং',
+                        duration: '১৬ মিনিট',
+                        content: `
+                            <p>তথ্য আদান-প্রদানের জন্য যুক্ত কম্পিউটারগুলোর ব্যবস্থাকে <strong>নেটওয়ার্ক</strong> বলে। অ্যালগরিদম ও ফ্লোচার্ট অনুসরণ করে প্রোগ্রামিং ভাষায় সমস্যার সমাধান লেখা হয়।</p>
+                        `
+                    }
+                ]
+            },
+            {
+                id: 'course-general-science',
+                title: 'সাধারণ বিজ্ঞান: খাদ্য-পুষ্টি, পরিবেশ ও দৈনন্দিন বিজ্ঞান',
+                category: 'general-science',
+                categoryName: 'সাধারণ বিজ্ঞান',
+                icon: 'fa-microscope',
+                color: 'teal',
+                duration: '৩ ঘণ্টা ৩০ মিনিট',
+                quizId: 'quiz-general-science',
+                description: 'সুষম খাদ্য ও ভিটামিন, মানবদেহের সুস্থতা, প্রাকৃতিক সম্পদ, পরিবেশ দূষণ ও দৈনন্দিন জীবনে বিজ্ঞানের প্রয়োগ।',
+                lessons: [
+                    {
+                        id: 'gsc-1',
+                        title: 'পাঠ ১: সুষম খাদ্য, পুষ্টি ও ভিটামিন',
+                        duration: '১৫ মিনিট',
+                        content: `
+                            <p>যে খাদ্যে শর্করা, আমিষ, স্নেহ, ভিটামিন, খনিজ লবণ ও পানি—এই ছয়টি উপাদান দেহের চাহিদা অনুযায়ী সঠিক পরিমাণে থাকে, তাকে <strong>সুষম খাদ্য</strong> বলে।</p>
+                            <div class="p-4 rounded-xl bg-teal-50 border border-teal-200 my-3">
+                                <strong>মনে রাখার টিপস:</strong> ভিটামিন A-এর অভাবে রাতকানা, ভিটামিন C-এর অভাবে স্কার্ভি এবং ভিটামিন D-এর অভাবে রিকেটস রোগ হতে পারে।
+                            </div>
+                        `
+                    },
+                    {
+                        id: 'gsc-2',
+                        title: 'পাঠ ২: পরিবেশ সংরক্ষণ, পানি চক্র ও প্রাকৃতিক দুর্যোগ',
+                        duration: '১৬ মিনিট',
+                        content: `
+                            <p>সূর্যের তাপে জলাশয়ের পানি বাষ্প হয়ে মেঘে পরিণত হয় এবং বৃষ্টি হয়ে পুনরায় ভূপৃষ্ঠে ফিরে আসে—এই চক্রাকার প্রক্রিয়াই <strong>পানি চক্র</strong>।</p>
+                            <p class="mt-2">বৃক্ষরোপণ, প্লাস্টিক বর্জন ও নবায়নযোগ্য শক্তি ব্যবহারের মাধ্যমে পরিবেশ দূষণ কমানো সম্ভব।</p>
+                        `
+                    },
+                    {
+                        id: 'gsc-3',
+                        title: 'পাঠ ৩: দৈনন্দিন জীবনে আলো, বিদ্যুৎ ও প্রযুক্তি',
+                        duration: '১৫ মিনিট',
+                        content: `
+                            <p>আলোর প্রতিফলন ও প্রতিসরণের ফলে আমরা বস্তু দেখতে পাই এবং চশমা ও ক্যামেরার লেন্স কাজ করে। নিরাপদ বিদ্যুৎ ব্যবহারে ফিউজ ও সার্কিট ব্রেকার গুরুত্বপূর্ণ ভূমিকা রাখে।</p>
+                        `
+                    }
+                ]
+            },
+            {
+                id: 'course-agriculture',
+                title: 'কৃষি শিক্ষা: মাটি, ফসল উৎপাদন ও আধুনিক কৃষি',
+                category: 'agriculture',
+                categoryName: 'কৃষি শিক্ষা',
+                icon: 'fa-seedling',
+                color: 'emerald',
+                duration: '৩ ঘণ্টা ৪০ মিনিট',
+                quizId: 'quiz-agriculture',
+                description: 'ফসল উপযোগী মাটির প্রকারভেদ, উন্নত বীজ ও সার ব্যবস্থাপনা, সেচ ও নিষ্কাশন, মৎস্য ও গবাদিপশু পালন।',
+                lessons: [
+                    {
+                        id: 'agr-1',
+                        title: 'পাঠ ১: কৃষি মাটি, ফসলের মৌসুম ও ভূমি প্রস্তুতি',
+                        duration: '১৫ মিনিট',
+                        content: `
+                            <p>বালু, পলি ও কাদা কণার অনুপাত অনুযায়ী মাটিকে বেলে, দোআঁশ ও এঁটেল মাটিতে ভাগ করা হয়। অধিকাংশ ফসল চাষের জন্য <strong>দোআঁশ মাটি</strong> সবচেয়ে উপযোগী।</p>
+                            <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 my-3">
+                                <strong>ফসলের মৌসুম:</strong> বাংলাদেশের কৃষিতে প্রধানত <strong>রবি</strong> (শীতকালীন) ও <strong>খরিপ</strong> (গ্রীষ্ম ও বর্ষাকালীন) মৌসুমে ফসল উৎপাদিত হয়।
+                            </div>
+                        `
+                    },
+                    {
+                        id: 'agr-2',
+                        title: 'পাঠ ২: উন্নত বীজ, জৈব সার ও সমন্বিত বালাই দমন',
+                        duration: '১৭ মিনিট',
+                        content: `
+                            <p>ভালো ফলনের জন্য রোগমুক্ত, উচ্চ অঙ্কুরোদগম ক্ষমতাসম্পন্ন <strong>উন্নত বীজ</strong> নির্বাচন অত্যন্ত জরুরি।</p>
+                            <p class="mt-2">মাটির উর্বরতা ও স্বাস্থ্য বজায় রাখতে রাসায়নিক সারের পাশাপাশি <strong>কম্পোস্ট ও সবুজ সার</strong> ব্যবহার এবং পরিবেশবান্ধব সমন্বিত বালাই দমন (IPM) পদ্ধতি অনুসরণ করা উচিত।</p>
+                        `
+                    },
+                    {
+                        id: 'agr-3',
+                        title: 'পাঠ ৩: মৎস্য চাষ, গবাদিপশু পালন ও বনায়ন',
+                        duration: '১৬ মিনিট',
+                        content: `
+                            <p>সমন্বিত কৃষি খামারে ফসল উৎপাদনের পাশাপাশি পুকুরে মাছ চাষ, হাঁস-মুরগি ও গবাদিপশু পালন এবং সামাজিক বনায়ন গ্রামীণ অর্থনীতি ও পুষ্টি নিরাপত্তায় বড় ভূমিকা রাখে।</p>
+                        `
+                    }
+                ]
+            },
+            {
+                id: 'course-bgs',
+                title: 'বাংলাদেশ ও বিশ্বপরিচয়: ইতিহাস, সংবিধান, ভূগোল ও বিশ্ব',
+                category: 'bgs',
+                categoryName: 'বাংলাদেশ ও বিশ্বপরিচয়',
+                icon: 'fa-globe-asia',
+                color: 'indigo',
+                duration: '৪ ঘণ্টা',
+                quizId: 'quiz-bgs',
+                description: 'বাংলাদেশের মুক্তিযুদ্ধ ও স্বাধীনতা, সংবিধান ও রাষ্ট্রব্যবস্থা, নদ-নদী ও প্রাকৃতিক সম্পদ এবং জাতিসংঘসহ আন্তর্জাতিক সংস্থার পরিচিতি।',
+                lessons: [
+                    {
+                        id: 'bgs-1',
+                        title: 'পাঠ ১: বাংলাদেশের মুক্তিযুদ্ধ ও স্বাধীনতার ইতিহাস',
+                        duration: '১৮ মিনিট',
+                        content: `
+                            <p>১৯৫২ সালের ভাষা আন্দোলন, ১৯৬৬ সালের ছয় দফা, ১৯৬৯-এর গণঅভ্যুত্থান এবং ১৯৭০-এর নির্বাচনের ধারাবাহিকতায় ১৯৭১ সালে বাঙালি জাতি মহান মুক্তিযুদ্ধে ঝাঁপিয়ে পড়ে।</p>
+                            <div class="p-4 rounded-xl bg-indigo-50 border border-indigo-200 my-3">
+                                <strong class="text-indigo-900">গুরুত্বপূর্ণ তারিখসমূহ:</strong> ২৬ মার্চ ১৯৭১ স্বাধীনতা ঘোষণা, ১০ এপ্রিল ১৯৭১ মুজিবনগর সরকার গঠন এবং ১৬ ডিসেম্বর ১৯৭১ চূড়ান্ত বিজয় অর্জিত হয়।
+                            </div>
+                        `
+                    },
+                    {
+                        id: 'bgs-2',
+                        title: 'পাঠ ২: বাংলাদেশের সংবিধান, রাষ্ট্রব্যবস্থা ও নাগরিক অধিকার',
+                        duration: '১৬ মিনিট',
+                        content: `
+                            <p>গণপ্রজাতন্ত্রী বাংলাদেশের সর্বোচ্চ আইন হলো <strong>সংবিধান</strong>, যা ১৯৭২ সালের ৪ নভেম্বর গণপরিষদে গৃহীত হয় এবং ১৬ ডিসেম্বর ১৯৭২ থেকে কার্যকর হয়।</p>
+                            <p class="mt-2">রাষ্ট্র পরিচালনার মূলনীতি, নাগরিকের মৌলিক অধিকার ও কর্তব্য এবং আইন, শাসন ও বিচার বিভাগের কাঠামো সংবিধানে সুস্পষ্টভাবে বর্ণিত আছে।</p>
+                        `
+                    },
+                    {
+                        id: 'bgs-3',
+                        title: 'পাঠ ৩: বাংলাদেশের নদ-নদী, প্রাকৃতিক সম্পদ ও আন্তর্জাতিক সংস্থা',
+                        duration: '১৭ মিনিট',
+                        content: `
+                            <p>নদীমাতৃক বাংলাদেশের প্রধান নদ-নদীগুলোর মধ্যে <strong>পদ্মা, মেঘনা, যমুনা ও ব্রহ্মপুত্র</strong> অন্যতম, যা দেশের কৃষি, পরিবহন ও অর্থনীতিতে গুরুত্বপূর্ণ ভূমিকা রাখে।</p>
+                            <p class="mt-2">বিশ্বশান্তি ও সহযোগিতা রক্ষায় ১৯৪৫ সালের ২৪ অক্টোবর <strong>জাতিসংঘ (UN)</strong> প্রতিষ্ঠিত হয়; বাংলাদেশ ১৯৭৪ সালে জাতিসংঘের সদস্যপদ লাভ করে।</p>
+                        `
+                    }
+                ]
+            }
+        ];
+
+        /**
+         * Editable MCQ Quiz Dataset for all 11 subjects.
+         * Each question has: q, options (4 items), correct (index 0-3), explanation.
+         */
+        const quizzesData = [
+            {
+                id: 'quiz-bangla',
+                title: 'বাংলা কুইজ',
+                subtitle: 'ভাষা, সন্ধি, সমাস ও কারক-বিভক্তি',
+                category: 'bangla',
+                icon: 'fa-feather-pointed',
+                color: 'emerald',
+                timeSeconds: 180,
+                questions: [
+                    {
+                        q: 'পাশাপাশি দুটি ধ্বনির বা বর্ণের মিলনকে কী বলে?',
+                        options: ['সমাস', 'সন্ধি', 'কারক', 'প্রত্যয়'],
+                        correct: 1,
+                        explanation: 'সন্নিহিত দুটি ধ্বনির মিলনকে সন্ধি বলে; এতে উচ্চারণ সহজ ও স্বাচ্ছন্দ্যময় হয়।'
+                    },
+                    {
+                        q: 'বাংলা ভাষার কোন রূপটি লৈখিক ও গাম্ভীর্যপূর্ণ?',
+                        options: ['চলিত ভাষা', 'সাধু ভাষা', 'আঞ্চলিক ভাষা', 'কথ্য ভাষা'],
+                        correct: 1,
+                        explanation: 'সাধু ভাষা সাধারণত লেখায় ব্যবহৃত হয় এবং এর সর্বনাম ও ক্রিয়াপদের রূপ পূর্ণাঙ্গ ও গাম্ভীর্যপূর্ণ।'
+                    },
+                    {
+                        q: 'বাক্যের ক্রিয়াপদের সাথে নামপদের সম্পর্ককে কী বলে?',
+                        options: ['বাক্য', 'কারক', 'উপসর্গ', 'বচন'],
+                        correct: 1,
+                        explanation: 'বাক্যের মধ্যে অবস্থিত ক্রিয়াপদের সাথে অন্যান্য পদের যে সম্পর্ক, তাকে কারক বলে।'
+                    },
+                    {
+                        q: 'দুই বা ততোধিক পদের একপদীকরণকে কী বলে?',
+                        options: ['সমাস', 'সন্ধি', 'লিঙ্গ', 'বচন'],
+                        correct: 0,
+                        explanation: 'অর্থের সংগতি রেখে একাধিক পদের এক পদে পরিণত হওয়ার প্রক্রিয়াই সমাস।'
+                    },
+                    {
+                        q: 'কারক মোট কত প্রকার?',
+                        options: ['৪ প্রকার', '৫ প্রকার', '৬ প্রকার', '৭ প্রকার'],
+                        correct: 2,
+                        explanation: 'বাংলা ব্যাকরণে কারক ৬ প্রকার: কর্তৃ, কর্ম, করণ, সম্প্রদান, অপাদান ও অধিকরণ।'
+                    }
+                ]
+            },
+            {
+                id: 'quiz-english',
+                title: 'ইংরেজি কুইজ (English Quiz)',
+                subtitle: 'Parts of Speech, Tense & Grammar Basics',
+                category: 'english',
+                icon: 'fa-language',
+                color: 'blue',
+                timeSeconds: 180,
+                questions: [
+                    {
+                        q: 'Which word is a Noun in the sentence: "Birds fly in the sky"?',
+                        options: ['fly', 'Birds', 'in', 'quickly'],
+                        correct: 1,
+                        explanation: '"Birds" is a plural noun naming living creatures.'
+                    },
+                    {
+                        q: 'Which tense indicates a habitual action or universal truth?',
+                        options: ['Present Continuous', 'Present Indefinite', 'Past Continuous', 'Future Perfect'],
+                        correct: 1,
+                        explanation: 'Present Indefinite (Simple Present) tense is used for habits, routines, and universal truths.'
+                    },
+                    {
+                        q: 'He _____ to school every day.',
+                        options: ['go', 'goes', 'going', 'gone'],
+                        correct: 1,
+                        explanation: 'With third-person singular subject "He" in Present Indefinite tense, "-es" is added to the verb ("goes").'
+                    },
+                    {
+                        q: 'Which part of speech modifies a verb, adjective, or another adverb?',
+                        options: ['Preposition', 'Adverb', 'Conjunction', 'Article'],
+                        correct: 1,
+                        explanation: 'An Adverb modifies a verb, an adjective, or another adverb (e.g., runs quickly).'
+                    },
+                    {
+                        q: 'The book is _____ the table.',
+                        options: ['on', 'into', 'among', 'between'],
+                        correct: 0,
+                        explanation: '"On" is used to show a position resting on a surface like a table.'
+                    }
+                ]
+            },
+            {
+                id: 'quiz-math',
+                title: 'গণিত কুইজ',
+                subtitle: 'শতকরা, বীজগণিত ও জ্যামিতি',
+                category: 'math',
+                icon: 'fa-calculator',
+                color: 'amber',
+                timeSeconds: 180,
+                questions: [
+                    {
+                        q: 'একটি ত্রিভুজের তিন কোণের সমষ্টি কত ডিগ্রি?',
+                        options: ['৯০°', '১৮০°', '২৭০°', '৩৬০°'],
+                        correct: 1,
+                        explanation: 'যেকোনো সমতল ত্রিভুজের তিন কোণের সমষ্টি সর্বদা ১৮০° বা দুই সমকোণ।'
+                    },
+                    {
+                        q: '$(a + b)^2$ এর সঠিক সম্প্রসারণ কোনটি?',
+                        options: ['$a^2 + b^2$', '$a^2 + 2ab + b^2$', '$a^2 - 2ab + b^2$', '$2a^2 + b^2$'],
+                        correct: 1,
+                        explanation: 'বীজগণিতের মৌলিক সূত্র অনুযায়ী $(a + b)^2 = a^2 + 2ab + b^2$।'
+                    },
+                    {
+                        q: '৫০ এর ২০% কত?',
+                        options: ['৫', '১০', '১৫', '২০'],
+                        correct: 1,
+                        explanation: '$50 \times \frac{20}{100} = 10$।'
+                    },
+                    {
+                        q: '$a^2 - b^2$ এর উৎপাদক কোনটি?',
+                        options: ['$(a - b)^2$', '$(a + b)(a - b)$', '$(a + b)^2$', '$ab(a - b)$'],
+                        correct: 1,
+                        explanation: 'বর্গের অন্তরের সূত্র অনুযায়ী $a^2 - b^2 = (a + b)(a - b)$।'
+                    },
+                    {
+                        q: 'সরল কোণের মান কত ডিগ্রি?',
+                        options: ['৬০°', '৯০°', '১৮০°', '৪৫°'],
+                        correct: 2,
+                        explanation: 'একটি সরলরেখার একপাশে উৎপন্ন কোণ বা সরল কোণের মান ১৮০°।'
+                    }
+                ]
+            },
+            {
+                id: 'quiz-physics',
+                title: 'পদার্থ কুইজ',
+                subtitle: 'SI একক, গতি, বল ও শক্তি',
+                category: 'physics',
+                icon: 'fa-atom',
+                color: 'indigo',
+                timeSeconds: 180,
+                questions: [
+                    {
+                        q: 'SI পদ্ধতিতে দৈর্ঘ্যের একক কী?',
+                        options: ['সেন্টিমিটার', 'মিটার', 'কিলোমিটার', 'ফুট'],
+                        correct: 1,
+                        explanation: 'আন্তর্জাতিক একক পদ্ধতি বা SI-তে দৈর্ঘ্যের মৌলিক একক হলো মিটার ($\text{m}$)।'
+                    },
+                    {
+                        q: 'নিউটনের গতির দ্বিতীয় সূত্র অনুযায়ী বল ($F$) সমান কী?',
+                        options: ['$m / a$', '$m \times a$', '$v / t$', '$s / t$'],
+                        correct: 1,
+                        explanation: 'বস্তুর ভর $m$ এবং ত্বরণ $a$ হলে প্রযুক্ত বল $F = ma$।'
+                    },
+                    {
+                        q: 'কাজ বা শক্তির SI একক কোনটি?',
+                        options: ['ওয়াট', 'জুল', 'নিউটন', 'প্যাসকেল'],
+                        correct: 1,
+                        explanation: 'কাজ ও শক্তির SI একক হলো জুল ($\text{J}$)।'
+                    },
+                    {
+                        q: 'সময়ের সাথে বেগ পরিবর্তনের হারকে কী বলে?',
+                        options: ['দ্রুতি', 'ত্বরণ', 'ভরবেগ', 'জড়তা'],
+                        correct: 1,
+                        explanation: 'সময়ের সাথে বেগ বৃদ্ধির বা পরিবর্তনের হারকে ত্বরণ বলা হয়।'
+                    },
+                    {
+                        q: 'কোনো বস্তুর গতিশীল থাকার প্রবণতাকে কী বলে?',
+                        options: ['গতি জড়তা', 'স্থিতি জড়তা', 'ঘর্ষণ', 'ক্ষমতা'],
+                        correct: 0,
+                        explanation: 'সচল বস্তুর চিরকাল সমবেগে সরলপথে চলতে থাকার প্রবণতা হলো গতি জড়তা।'
+                    }
+                ]
+            },
+            {
+                id: 'quiz-chemistry',
+                title: 'রসায়ন কুইজ',
+                subtitle: 'পরমাণু, পর্যায় সারণি ও রাসায়নিক বন্ধন',
+                category: 'chemistry',
+                icon: 'fa-flask-vial',
+                color: 'teal',
+                timeSeconds: 180,
+                questions: [
+                    {
+                        q: 'পরমাণুর নিউক্লিয়াসে কোন কণিকাগুলো থাকে?',
+                        options: ['ইলেকট্রন ও প্রোটন', 'প্রোটন ও নিউট্রন', 'শুধুমাত্র ইলেকট্রন', 'নিউট্রন ও ইলেকট্রন'],
+                        correct: 1,
+                        explanation: 'পরমাণুর কেন্দ্রে অবস্থিত নিউক্লিয়াসে ধনাত্মক চার্জযুক্ত প্রোটন ও চার্জহীন নিউট্রন থাকে।'
+                    },
+                    {
+                        q: 'ইলেকট্রনের চার্জ কী প্রকৃতির?',
+                        options: ['ধনাত্মক', 'ঋণাত্মক', 'চার্জহীন', 'পরিবর্তনশীল'],
+                        correct: 1,
+                        explanation: 'ইলেকট্রন ঋণাত্মক ($\text{-}$) চার্জযুক্ত মৌলিক কণিকা।'
+                    },
+                    {
+                        q: 'ইলেকট্রন শেয়ারের মাধ্যমে কোন বন্ধন গঠিত হয়?',
+                        options: ['আয়নিক বন্ধন', 'সমযোজী বন্ধন', 'ধাতব বন্ধন', 'কোনোটিই নয়'],
+                        correct: 1,
+                        explanation: 'দুটি পরমাণু ইলেকট্রন শেয়ার করার মাধ্যমে সমযোজী বন্ধন (Covalent bond) তৈরি করে।'
+                    },
+                    {
+                        q: 'কোনো মৌলের পরমাণুর নিউক্লিয়াসে প্রোটন সংখ্যাকে কী বলে?',
+                        options: ['ভর সংখ্যা', 'পারমাণবিক সংখ্যা', 'আইসোটোপ', 'যোজনী'],
+                        correct: 1,
+                        explanation: 'পরমাণুর নিউক্লিয়াসে উপস্থিত প্রোটনের সংখ্যাকে পারমাণবিক সংখ্যা বলা হয়।'
+                    },
+                    {
+                        q: 'পর্যায় সারণিতে একই গ্রুপের মৌলগুলোর সাধারণত কী মিল থাকে?',
+                        options: ['সর্ববহিস্থ স্তরের ইলেকট্রন সংখ্যা', 'মোট নিউট্রন সংখ্যা', 'ঘনত্ব', 'গলনাঙ্ক'],
+                        correct: 0,
+                        explanation: 'একই গ্রুপের মৌলগুলোর যোজ্যতা স্তরে সাধারণত সমান সংখ্যক ইলেকট্রন থাকে।'
+                    }
+                ]
+            },
+            {
+                id: 'quiz-biology',
+                title: 'জীববিজ্ঞান ও বিবর্তন কুইজ',
+                subtitle: 'কোষ, DNA, প্রাকৃতিক নির্বাচন ও বাস্তুতন্ত্র',
+                category: 'biology',
+                icon: 'fa-dna',
+                color: 'emerald',
+                timeSeconds: 180,
+                questions: [
+                    {
+                        q: 'জীবদেহের গঠন ও কাজের একক কোনটি?',
+                        options: ['টিস্যু', 'কোষ', 'অঙ্গ', 'তন্ত্র'],
+                        correct: 1,
+                        explanation: 'কোষকে সকল জীবের মৌলিক গাঠনিক ও কার্যকরী একক বলা হয়।'
+                    },
+                    {
+                        q: 'প্রাকৃতিক নির্বাচন তত্ত্বের প্রবক্তা কে?',
+                        options: ['চার্লস ডারউইন', 'গ্রেগর মেন্ডেল', 'আলেকজান্ডার ফ্লেমিং', 'লুই পাস্তুর'],
+                        correct: 0,
+                        explanation: 'চার্লস ডারউইন ১৮৫৯ সালে প্রাকৃতিক নির্বাচন (Natural Selection) তত্ত্ব উপস্থাপন করেন।'
+                    },
+                    {
+                        q: 'বংশগত বৈশিষ্ট্যের তথ্য বহনকারী প্রধান অণু কোনটি?',
+                        options: ['DNA', 'গ্লুকোজ', 'লিপিড', 'সেলুলোজ'],
+                        correct: 0,
+                        explanation: 'DNA জীবের বংশগত বৈশিষ্ট্যের তথ্য সংরক্ষণ ও স্থানান্তরে মুখ্য ভূমিকা রাখে।'
+                    },
+                    {
+                        q: 'মানুষের হাত ও বাদুড়ের ডানা কোন ধরনের অঙ্গ?',
+                        options: ['সমসংস্থ অঙ্গ', 'সমবৃত্তীয় অঙ্গ', 'অকার্যকর কোষ', 'উদ্ভিদ অঙ্গ'],
+                        correct: 0,
+                        explanation: 'মৌলিক গঠন ও উৎপত্তিগত ভিত্তি এক হওয়ায় এগুলো সমসংস্থ অঙ্গ।'
+                    },
+                    {
+                        q: 'জীব ও পরিবেশের পারস্পরিক সম্পর্ক নিয়ে কোন শাখা আলোচনা করে?',
+                        options: ['বাস্তুসংস্থান', 'আলোকবিজ্ঞান', 'জ্যামিতি', 'ধাতুবিদ্যা'],
+                        correct: 0,
+                        explanation: 'বাস্তুসংস্থান (Ecology) জীব ও তার পারিপার্শ্বিক জড়-জীব পরিবেশের সম্পর্ক নিয়ে আলোচনা করে।'
+                    }
+                ]
+            },
+            {
+                id: 'quiz-higher-math',
+                title: 'উচ্চতর গণিত কুইজ',
+                subtitle: 'সেট, ফাংশন, দ্বিপদী ও স্থানাঙ্ক জ্যামিতি',
+                category: 'higher-math',
+                icon: 'fa-square-root-variable',
+                color: 'rose',
+                timeSeconds: 180,
+                questions: [
+                    {
+                        q: 'কোনো ফাংশনের স্বাধীন চলক $x$-এর সম্ভাব্য সকল মানের সেটকে কী বলে?',
+                        options: ['রেঞ্জ', 'ডোমেন', 'উপসেট', 'ফাঁকা সেট'],
+                        correct: 1,
+                        explanation: 'ফাংশনের ইনপুট বা স্বাধীন চলক $x$-এর গ্রহণযোগ্য সকল মানের সেটকে ডোমেন বলে।'
+                    },
+                    {
+                        q: 'যে সেটের কোনো উপাদান নেই, তাকে কী বলে?',
+                        options: ['সার্বিক সেট', 'ফাঁকা সেট', 'শক্তি সেট', 'সসীম সেট'],
+                        correct: 1,
+                        explanation: 'কোনো উপাদানবিহীন সেটকে ফাঁকা সেট (Empty Set) বলে, যা $\emptyset$ বা $\{\}$ দিয়ে লেখা হয়।'
+                    },
+                    {
+                        q: 'দ্বিপদী বিস্তৃতির সহগ বিন্যাসের পরিচিত ছক কোনটি?',
+                        options: ['প্যাসকেলের ত্রিভুজ', 'সমবাহু ত্রিভুজ', 'বৃত্ত', 'আয়তক্ষেত্র'],
+                        correct: 0,
+                        explanation: 'প্যাসকেলের ত্রিভুজ দিয়ে $(a + b)^n$ এর বিস্তৃতির সহগ সহজে নির্ণয় করা যায়।'
+                    },
+                    {
+                        q: 'ফাংশনের ডোমেনের জন্য নির্ণীত মানগুলোর সেটকে কী বলে?',
+                        options: ['রেঞ্জ', 'অক্ষ', 'মূলবিন্দু', 'সূচক'],
+                        correct: 0,
+                        explanation: 'ডোমেনের প্রতিটি মানের জন্য ফাংশন থেকে প্রাপ্ত মানগুলোর সেটকে রেঞ্জ বলে।'
+                    },
+                    {
+                        q: 'কার্তেসীয় স্থানাঙ্কে $(0, 0)$ বিন্দুটি কী নামে পরিচিত?',
+                        options: ['অন্তঃকেন্দ্র', 'মূলবিন্দু', 'শীর্ষবিন্দু', 'পরিকেন্দ্র'],
+                        correct: 1,
+                        explanation: '$x$-অক্ষ ও $y$-অক্ষের ছেদবিন্দু $(0, 0)$-কে মূলবিন্দু বলে।'
+                    }
+                ]
+            },
+            {
+                id: 'quiz-ict',
+                title: 'আইসিটি কুইজ',
+                subtitle: 'সংখ্যা পদ্ধতি, লজিক গেট ও প্রোগ্রামিং',
+                category: 'ict',
+                icon: 'fa-laptop-code',
+                color: 'blue',
+                timeSeconds: 180,
+                questions: [
+                    {
+                        q: 'বাইনারি সংখ্যা পদ্ধতির বেস বা ভিত্তি কত?',
+                        options: ['২', '৮', '১০', '১৬'],
+                        correct: 0,
+                        explanation: 'বাইনারি সংখ্যা পদ্ধতিতে ০ ও ১—এই দুটি মৌলিক অঙ্ক ব্যবহৃত হয়, তাই এর ভিত্তি ২।'
+                    },
+                    {
+                        q: 'হেক্সাডেসিমেল সংখ্যা পদ্ধতির ভিত্তি কত?',
+                        options: ['৮', '১০', '১২', '১৬'],
+                        correct: 3,
+                        explanation: 'হেক্সাডেসিমেল পদ্ধতিতে মোট ১৬টি প্রতীক (০–৯ এবং A–F) ব্যবহৃত হয়, তাই এর ভিত্তি ১৬।'
+                    },
+                    {
+                        q: 'নিচের কোনটি মৌলিক লজিক গেট?',
+                        options: ['AND গেট', 'NAND গেট', 'NOR গেট', 'XOR গেট'],
+                        correct: 0,
+                        explanation: 'AND, OR এবং NOT—এই তিনটি হলো মৌলিক লজিক গেট।'
+                    },
+                    {
+                        q: 'বুলিয়ান অ্যালজেবরায় $1 + 0$ এর মান কত?',
+                        options: ['0', '1', '2', 'Undefined'],
+                        correct: 1,
+                        explanation: 'বুলিয়ান যোগ (OR অপারেশন)-এ অন্তত একটি ইনপুট 1 হলে আউটপুট 1 হয়।'
+                    },
+                    {
+                        q: 'অক্টাল সংখ্যা পদ্ধতির ভিত্তি কত?',
+                        options: ['২', '৮', '১০', '১৬'],
+                        correct: 1,
+                        explanation: 'অক্টাল সংখ্যা পদ্ধতিতে ০ থেকে ৭ পর্যন্ত মোট ৮টি অঙ্ক থাকে, তাই ভিত্তি ৮।'
+                    }
+                ]
+            },
+            {
+                id: 'quiz-general-science',
+                title: 'সাধারণ বিজ্ঞান কুইজ',
+                subtitle: 'সুষম খাদ্য, ভিটামিন, পরিবেশ ও দৈনন্দিন বিজ্ঞান',
+                category: 'general-science',
+                icon: 'fa-microscope',
+                color: 'teal',
+                timeSeconds: 180,
+                questions: [
+                    {
+                        q: 'সুষম খাদ্যে প্রধান উপাদান কয়টি?',
+                        options: ['৪টি', '৫টি', '৬টি', '৭টি'],
+                        correct: 2,
+                        explanation: 'সুষম খাদ্যের ৬টি উপাদান হলো: শর্করা, আমিষ, স্নেহ, ভিটামিন, খনিজ লবণ ও পানি।'
+                    },
+                    {
+                        q: 'ভিটামিন সি (C)-এর অভাবে কোন রোগ হয়?',
+                        options: ['রাতকানা', 'স্কার্ভি', 'রিকেটস', 'গলগণ্ড'],
+                        correct: 1,
+                        explanation: 'ভিটামিন সি-এর অভাবে দাঁতের মাড়ি ফুলে যাওয়া ও রক্ত পড়া বা স্কার্ভি রোগ হয়।'
+                    },
+                    {
+                        q: 'সূর্যের তাপে পানি বাষ্প হয়ে মেঘ ও বৃষ্টি আকারে ফিরে আসার প্রক্রিয়াকে কী বলে?',
+                        options: ['নাইট্রোজেন চক্র', 'পানি চক্র', 'কার্বন চক্র', 'সালোকসংশ্লেষণ'],
+                        correct: 1,
+                        explanation: 'বাষ্পীভবন, ঘনীভবন ও বৃষ্টিপাতের মাধ্যমে প্রকৃতিতে পানির আবর্তনকে পানি চক্র বলে।'
+                    },
+                    {
+                        q: 'নিচের কোনটি নবায়নযোগ্য শক্তির উৎস?',
+                        options: ['কয়লা', 'প্রাকৃতিক গ্যাস', 'সৌরশক্তি', 'পেট্রোলিয়াম'],
+                        correct: 2,
+                        explanation: 'সৌরশক্তি, বায়ুশক্তি ও জলবিদ্যুৎ হলো নবায়নযোগ্য শক্তির উৎস যা অফুরন্ত।'
+                    },
+                    {
+                        q: 'বৈদ্যুতিক বর্তনীতে অতিরিক্ত বিদ্যুৎ প্রবাহ থেকে যন্ত্রপাতি রক্ষায় কী ব্যবহৃত হয়?',
+                        options: ['ফিউজ বা সার্কিট ব্রেকার', 'থার্মোমিটার', 'ব্যারোমিটার', 'অ্যামিটার'],
+                        correct: 0,
+                        explanation: 'অতিরিক্ত প্রবাহ হলে ফিউজ তার গলে গিয়ে বা সার্কিট ব্রেকার সংযোগ বিচ্ছিন্ন করে দুর্ঘটনা রোধ করে।'
+                    }
+                ]
+            },
+            {
+                id: 'quiz-agriculture',
+                title: 'কৃষি শিক্ষা কুইজ',
+                subtitle: 'মাটি, ফসলের মৌসুম, বীজ, সার ও সমন্বিত কৃষি',
+                category: 'agriculture',
+                icon: 'fa-seedling',
+                color: 'emerald',
+                timeSeconds: 180,
+                questions: [
+                    {
+                        q: 'অধিকাংশ ফসল উৎপাদনের জন্য কোন মাটি সবচেয়ে উপযোগী?',
+                        options: ['বেলে মাটি', 'দোআঁশ মাটি', 'পাথুরে মাটি', 'লবণাক্ত মাটি'],
+                        correct: 1,
+                        explanation: 'দোআঁশ মাটিতে বালু, পলি ও কাদার সুষম মিশ্রণ থাকায় পানি ধারণক্ষমতা ও বায়ু চলাচল ভালো থাকে।'
+                    },
+                    {
+                        q: 'শীতকালীন ফসলের মৌসুমকে কী বলা হয়?',
+                        options: ['খরিপ-১', 'খরিপ-২', 'রবি মৌসুম', 'বর্ষা মৌসুম'],
+                        correct: 2,
+                        explanation: 'আশ্বিন থেকে ফাল্গুন মাস পর্যন্ত শীতকালীন ফসলের মৌসুমকে রবি মৌসুম বলে।'
+                    },
+                    {
+                        q: 'মাটির জৈব পদার্থ ও স্বাস্থ্য বৃদ্ধিতে কোন সার সবচেয়ে কার্যকর?',
+                        options: ['কম্পোস্ট বা জৈব সার', 'শুধুমাত্র ইউরিয়া', 'কীটনাশক', 'প্লাস্টিক মাল্চ'],
+                        correct: 0,
+                        explanation: 'কম্পোস্ট, গোবর ও সবুজ সার মাটির গঠন উন্নত করে এবং দীর্ঘমেয়াদে উর্বরতা বাড়ায়।'
+                    },
+                    {
+                        q: 'IPM-এর পূর্ণরূপ কী?',
+                        options: ['Integrated Pest Management', 'International Plant Method', 'Internal Power Machine', 'Irrigation Pipe Model'],
+                        correct: 0,
+                        explanation: 'IPM হলো Integrated Pest Management বা সমন্বিত বালাই দমন ব্যবস্থাপনা।'
+                    },
+                    {
+                        q: 'সফল ফসল উৎপাদনের প্রথম ও প্রধান শর্ত কোনটি?',
+                        options: ['মানসম্মত ও রোগমুক্ত বীজ', 'অতিরিক্ত কীটনাশক', 'অসময়ে সেচ', 'অনুর্বর জমি'],
+                        correct: 0,
+                        explanation: 'উচ্চ অঙ্কুরোদগম ক্ষমতাসম্পন্ন সুস্থ ও উন্নত জাতের বীজ ব্যবহার করলে ফলন উল্লেখযোগ্যভাবে বাড়ে।'
+                    }
+                ]
+            },
+            {
+                id: 'quiz-bgs',
+                title: 'বাংলাদেশ ও বিশ্বপরিচয় কুইজ',
+                subtitle: 'মুক্তিযুদ্ধ, সংবিধান, নদ-নদী ও জাতিসংঘ',
+                category: 'bgs',
+                icon: 'fa-globe-asia',
+                color: 'indigo',
+                timeSeconds: 180,
+                questions: [
+                    {
+                        q: 'বাংলাদেশের প্রথম অস্থায়ী সরকার বা মুজিবনগর সরকার কবে গঠিত হয়?',
+                        options: ['২৬ মার্চ ১৯৭১', '১০ এপ্রিল ১৯৭১', '১৭ এপ্রিল ১৯৭১', '১৬ ডিসেম্বর ১৯৭১'],
+                        correct: 1,
+                        explanation: '১৯৭১ সালের ১০ এপ্রিল মুজিবনগর সরকার গঠিত হয় এবং ১৭ এপ্রিল শপথ গ্রহণ অনুষ্ঠিত হয়।'
+                    },
+                    {
+                        q: 'বাংলাদেশের সংবিধান কবে থেকে কার্যকর হয়?',
+                        options: ['৪ নভেম্বর ১৯৭২', '১৬ ডিসেম্বর ১৯৭২', '২১ ফেব্রুয়ারি ১৯৭২', '২৬ মার্চ ১৯৭৩'],
+                        correct: 1,
+                        explanation: '১৯৭২ সালের ৪ নভেম্বর সংবিধান গৃহীত হয় এবং একই বছরের ১৬ ডিসেম্বর থেকে তা কার্যকর হয়।'
+                    },
+                    {
+                        q: 'বাংলাদেশ কত সালে জাতিসংঘের সদস্যপদ লাভ করে?',
+                        options: ['১৯৭২ সালে', '১৯৭৩ সালে', '১৯৭৪ সালে', '১৯৭৫ সালে'],
+                        correct: 2,
+                        explanation: 'বাংলাদেশ ১৯৭৪ সালের ১৭ সেপ্টেম্বর জাতিসংঘের ১৩৬তম সদস্যরাষ্ট্র হিসেবে অন্তর্ভুক্ত হয়।'
+                    },
+                    {
+                        q: 'জাতিসংঘ দিবস প্রতি বছর কোন তারিখে পালিত হয়?',
+                        options: ['১০ ডিসেম্বর', '২৪ অক্টোবর', '৮ মার্চ', '৫ জুন'],
+                        correct: 1,
+                        explanation: '১৯৪৫ সালের ২৪ অক্টোবর জাতিসংঘ সনদ কার্যকর হওয়ায় প্রতি বছর ২৪ অক্টোবর জাতিসংঘ দিবস পালিত হয়।'
+                    },
+                    {
+                        q: 'বাংলাদেশের অন্যতম দীর্ঘ ও প্রধান নদী কোনটি?',
+                        options: ['পদ্মা', 'কর্ণফুলী', 'সাঙ্গু', 'মাতামুহুরী'],
+                        correct: 0,
+                        explanation: 'পদ্মা, মেঘনা ও যমুনা বাংলাদেশের প্রধান ও বৃহত্তম নদ-নদীগুলোর অন্যতম।'
+                    }
+                ]
+            }
+        ];
+
+        // Persistent student progress stored in localStorage
+        let appState = {
+            completedLessons: [],
+            quizHistory: []
+        };
+
+        let selectedCourseCategory = 'all';
+        let selectedQuizCategory = 'all';
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem('shikkhangan_app_state');
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    appState.completedLessons = Array.isArray(parsed.completedLessons) ? parsed.completedLessons : [];
+                    appState.quizHistory = Array.isArray(parsed.quizHistory) ? parsed.quizHistory : [];
+                }
+            } catch (err) {
+                console.warn('Failed to load localStorage state:', err);
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem('shikkhangan_app_state', JSON.stringify(appState));
+            } catch (err) {
+                console.warn('Failed to save localStorage state:', err);
+            }
+        }
+
+        function showToast(message, isSuccess = true) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-msg');
+            const toastIcon = document.getElementById('toast-icon');
+
+            toastMsg.textContent = message;
+            toastIcon.className = isSuccess
+                ? 'fa-solid fa-circle-check text-emerald-400 text-lg'
+                : 'fa-solid fa-circle-info text-amber-400 text-lg';
+
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2800);
+        }
+
+        function renderHomeMetrics() {
+            const bar = document.getElementById('home-metrics-bar');
+            if (!bar) return;
+            const totalCourses = coursesData.length;
+            const totalLessons = coursesData.reduce((sum, c) => sum + c.lessons.length, 0);
+            const totalQuestions = quizzesData.reduce((sum, q) => sum + q.questions.length, 0);
+
+            bar.innerHTML = `
+                <div class="bg-white/5 rounded-2xl p-4 text-center border border-white/10">
+                    <div class="text-2xl sm:text-3xl font-bold text-emerald-400">${toBn(totalCourses)}টি বিষয়</div>
+                    <div class="text-sm text-blue-100 mt-1">বাংলা, ইংরেজি, গণিত ও বিজ্ঞান</div>
+                </div>
+                <div class="bg-white/5 rounded-2xl p-4 text-center border border-white/10">
+                    <div class="text-2xl sm:text-3xl font-bold text-white">${toBn(totalLessons)}টি পাঠ</div>
+                    <div class="text-sm text-blue-100 mt-1">গোছানো বাংলা নোটস</div>
+                </div>
+                <div class="bg-white/5 rounded-2xl p-4 text-center border border-white/10">
+                    <div class="text-2xl sm:text-3xl font-bold text-emerald-400">${toBn(totalQuestions)}টি প্রশ্ন</div>
+                    <div class="text-sm text-blue-100 mt-1">ব্যাখ্যাসহ MCQ কুইজ</div>
+                </div>
+                <div class="bg-white/5 rounded-2xl p-4 text-center border border-white/10">
+                    <div class="text-2xl sm:text-3xl font-bold text-white">তাৎক্ষণিক</div>
+                    <div class="text-sm text-blue-100 mt-1">ফলাফল ও গ্রেড বিশ্লেষণ</div>
+                </div>
+            `;
+        }
+
+        function renderHomeSubjectPills() {
+            const container = document.getElementById('home-subject-pills');
+            if (!container) return;
+
+            container.innerHTML = subjectsList.map(sub => `
+                <button onclick="jumpToSubjectCourse('${sub.id}')" class="px-4 py-2.5 rounded-xl bg-slate-50 hover:bg-primary-50 border border-slate-200 hover:border-primary-300 text-slate-800 hover:text-primary-800 font-semibold text-sm transition-all flex items-center gap-2">
+                    <i class="fa-solid ${sub.icon} text-emerald-600"></i>
+                    <span>${sub.name}</span>
+                </button>
+            `).join('');
+        }
+
+        function jumpToSubjectCourse(categoryId) {
+            selectedCourseCategory = categoryId;
+            navigateTo('courses');
+        }
+
+        // Navigation controller across views
+        function navigateTo(viewName) {
+            if (viewName !== 'quiz' && quizTimerInterval) {
+                clearInterval(quizTimerInterval);
+            }
+
+            const views = ['view-home', 'view-courses', 'view-lesson-player', 'view-quiz', 'view-dashboard'];
+            views.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.classList.add('hidden');
+            });
+
+            const target = document.getElementById('view-' + viewName);
+            if (target) target.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-primary-50', 'text-primary-700');
+                btn.classList.add('text-slate-600');
+            });
+
+            const activeNav = document.getElementById('nav-' + viewName);
+            if (activeNav) {
+                activeNav.classList.add('bg-primary-50', 'text-primary-700');
+                activeNav.classList.remove('text-slate-600');
+            }
+
+            if (viewName === 'courses') {
+                renderCourseFilterTabs();
+                renderCoursesGrid(selectedCourseCategory);
+            }
+            if (viewName === 'quiz') {
+                selectedQuizCategory = 'all';
+                resetQuizToSelector();
+            }
+            if (viewName === 'dashboard') renderDashboard();
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('mobile-menu-icon');
+            const isHidden = menu.classList.contains('hidden');
+            if (isHidden) {
+                menu.classList.remove('hidden');
+                icon.classList.replace('fa-bars', 'fa-xmark');
+            } else {
+                menu.classList.add('hidden');
+                icon.classList.replace('fa-xmark', 'fa-bars');
+            }
+        }
+
+        // Course Cards & Filtering
+        function getCourseCardHTML(course) {
+            const totalLessons = course.lessons.length;
+            const completedCount = course.lessons.filter(l => appState.completedLessons.includes(l.id)).length;
+
+            const colorMap = {
+                emerald: 'bg-emerald-50 text-emerald-700 border-emerald-100',
+                blue: 'bg-blue-50 text-blue-700 border-blue-100',
+                amber: 'bg-amber-50 text-amber-700 border-amber-100',
+                teal: 'bg-teal-50 text-teal-700 border-teal-100',
+                indigo: 'bg-indigo-50 text-indigo-700 border-indigo-100',
+                rose: 'bg-rose-50 text-rose-700 border-rose-100'
+            };
+            const badgeStyle = colorMap[course.color] || colorMap.emerald;
+
+            return `
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-all flex flex-col justify-between overflow-hidden group">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold border ${badgeStyle}">
+                                ${course.categoryName}
+                            </span>
+                            <div class="w-10 h-10 rounded-xl bg-slate-100 group-hover:bg-primary-50 text-slate-600 group-hover:text-primary-700 flex items-center justify-center transition-colors">
+                                <i class="fa-solid ${course.icon} text-lg"></i>
+                            </div>
+                        </div>
+
+                        <h3 class="text-xl font-bold text-slate-900 group-hover:text-primary-700 transition-colors mb-2">
+                            ${course.title}
+                        </h3>
+                        <p class="text-slate-600 text-sm leading-relaxed line-clamp-2 mb-4">
+                            ${course.description}
+                        </p>
+
+                        <div class="flex items-center gap-4 text-xs font-medium text-slate-500 pt-3 border-t border-slate-100">
+                            <span class="flex items-center gap-1.5">
+                                <i class="fa-solid fa-layer-group text-primary-600"></i> ${toBn(totalLessons)}টি পাঠ
+                            </span>
+                            <span class="flex items-center gap-1.5">
+        function renderCourseFilterTabs() {
+            const container = document.getElementById('course-filters');
+            if (!container) return;
+
+            const tabs = [{ id: 'all', name: 'সবগুলো (১১টি)', icon: 'fa-border-all' }, ...subjectsList];
+            container.innerHTML = tabs.map(tab => {
+                const isActive = selectedCourseCategory === tab.id;
+                return `
+                    <button onclick="filterCourses('${tab.id}')" data-cat="${tab.id}" class="filter-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-1.5 ${
+                        isActive
+                            ? 'bg-primary-700 text-white shadow-sm'
+                            : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-50'
+                    }">
+                        <i class="fa-solid ${tab.icon} text-xs ${isActive ? 'text-emerald-300' : 'text-primary-600'}"></i>
+                        <span>${tab.name}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function renderHomeFeaturedCourses() {
+            const container = document.getElementById('home-featured-courses');
+            if (!container) return;
+            container.innerHTML = coursesData.slice(0, 3).map(c => getCourseCardHTML(c)).join('');
+        }
+
+        function renderCoursesGrid(category = 'all') {
+            const grid = document.getElementById('courses-grid');
+            if (!grid) return;
+
+            const filtered = category === 'all'
+                ? coursesData
+                : coursesData.filter(c => c.category === category);
+
+            grid.innerHTML = filtered.map(c => getCourseCardHTML(c)).join('');
+        }
+
+        function filterCourses(category) {
+            selectedCourseCategory = category;
+            renderCourseFilterTabs();
+            renderCoursesGrid(category);
+        }
+
+        // Lesson Player Logic
+        let currentCourse = null;
+        let currentLessonIndex = 0;
+        let isVideoPlaying = false;
+
+        function openCoursePlayer(courseId, lessonIdx = 0) {
+            const course = coursesData.find(c => c.id === courseId);
+            if (!course) return;
+
+            currentCourse = course;
+            currentLessonIndex = lessonIdx;
+            isVideoPlaying = false;
+
+            document.getElementById('view-home').classList.add('hidden');
+            document.getElementById('view-courses').classList.add('hidden');
+            document.getElementById('view-lesson-player').classList.remove('hidden');
+
+            document.getElementById('player-course-breadcrumb').textContent = course.title;
+            document.getElementById('player-category-badge').textContent = course.categoryName;
+            document.getElementById('player-course-title').textContent = course.title;
+
+            const quizBtn = document.getElementById('player-quiz-btn');
+            quizBtn.onclick = () => {
+                navigateTo('quiz');
+                startQuiz(course.quizId);
+            };
+
+            renderLessonPlayerState();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function closeLessonPlayer() {
+            document.getElementById('view-lesson-player').classList.add('hidden');
+            navigateTo('courses');
+        }
+
+        function renderLessonPlayerState() {
+            if (!currentCourse) return;
+            const lessons = currentCourse.lessons;
+            const activeLesson = lessons[currentLessonIndex];
+
+            const completedCount = lessons.filter(l => appState.completedLessons.includes(l.id)).length;
+            const percent = Math.round((completedCount / lessons.length) * 100);
+
+            document.getElementById('player-progress-text').textContent = `সম্পন্ন: ${toBn(completedCount)}/${toBn(lessons.length)} পাঠ`;
+            document.getElementById('player-progress-percent').textContent = `${toBn(percent)}%`;
+            document.getElementById('player-progress-bar').style.width = `${percent}%`;
+
+            const listContainer = document.getElementById('lesson-list-container');
+            listContainer.innerHTML = lessons.map((lesson, idx) => {
+                const isActive = idx === currentLessonIndex;
+                const isDone = appState.completedLessons.includes(lesson.id);
+
+                return `
+                    <button onclick="selectLesson(${idx})" class="w-full text-left p-3.5 rounded-xl transition-all flex items-start gap-3 border ${
+                        isActive
+                            ? 'bg-primary-50 border-primary-200 text-primary-900 font-semibold shadow-xs'
+                            : 'bg-white border-transparent hover:bg-slate-50 text-slate-700'
+                    }">
+                        <div class="mt-0.5">
+                            ${isDone
+                                ? '<i class="fa-solid fa-circle-check text-emerald-600 text-base"></i>'
+                                : `<span class="w-5 h-5 rounded-full border-2 ${isActive ? 'border-primary-600 text-primary-700' : 'border-slate-300 text-slate-500'} text-[11px] font-bold flex items-center justify-center">${toBn(idx + 1)}</span>`
+                            }
+                        </div>
+                        <div class="flex-grow">
+                            <div class="text-sm leading-snug">${lesson.title}</div>
+                            <div class="text-[11px] text-slate-500 mt-1 flex items-center gap-1">
+                                <i class="fa-regular fa-clock"></i> ${lesson.duration}
+                            </div>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+
+            document.getElementById('lesson-tag').textContent = `পাঠ ${toBn(currentLessonIndex + 1)} / ${toBn(lessons.length)} • ${activeLesson.duration}`;
+            document.getElementById('lesson-main-title').textContent = activeLesson.title;
+            document.getElementById('lesson-body-content').innerHTML = activeLesson.content;
+
+            isVideoPlaying = false;
+            document.getElementById('video-banner-title').textContent = activeLesson.title;
+            document.getElementById('video-status-text').textContent = 'লেকচার সেশন শুরু করতে ক্লিক করুন অথবা নিচে গোছানো নোটস পড়ুন';
+            document.getElementById('video-play-icon').className = 'fa-solid fa-play text-2xl sm:text-3xl ml-1';
+            document.getElementById('video-sim-bar-wrap').classList.add('hidden');
+
+            const isCurrentDone = appState.completedLessons.includes(activeLesson.id);
+            const completeBtn = document.getElementById('mark-complete-btn');
+            if (isCurrentDone) {
+                completeBtn.className = 'px-4 py-2.5 rounded-xl bg-emerald-600 text-white font-semibold text-sm flex items-center gap-2 shadow-xs';
+                completeBtn.innerHTML = '<i class="fa-solid fa-circle-check"></i> পাঠ সম্পন্ন হয়েছে';
+            } else {
+                completeBtn.className = 'px-4 py-2.5 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200 font-semibold text-sm flex items-center gap-2 transition-all';
+                completeBtn.innerHTML = '<i class="fa-regular fa-circle-check"></i> পাঠ সম্পন্ন চিহ্নিত করুন';
+            }
+
+            document.getElementById('prev-lesson-btn').disabled = currentLessonIndex === 0;
+            const nextBtn = document.getElementById('next-lesson-btn');
+            if (currentLessonIndex === lessons.length - 1) {
+                nextBtn.innerHTML = 'বিষয়ের কুইজ দিন <i class="fa-solid fa-file-circle-check"></i>';
+            } else {
+                nextBtn.innerHTML = 'পরবর্তী পাঠ <i class="fa-solid fa-chevron-right"></i>';
+            }
+        }
+
+        function selectLesson(idx) {
+            currentLessonIndex = idx;
+            renderLessonPlayerState();
+        }
+
+        function prevLesson() {
+            if (currentLessonIndex > 0) {
+                currentLessonIndex--;
+                renderLessonPlayerState();
+            }
+        }
+
+        function nextLesson() {
+            if (!currentCourse) return;
+            if (currentLessonIndex < currentCourse.lessons.length - 1) {
+                currentLessonIndex++;
+                renderLessonPlayerState();
+            } else {
+                navigateTo('quiz');
+                startQuiz(currentCourse.quizId);
+            }
+        }
+
+        function markCurrentLessonComplete() {
+            if (!currentCourse) return;
+            const lessonId = currentCourse.lessons[currentLessonIndex].id;
+            if (!appState.completedLessons.includes(lessonId)) {
+                appState.completedLessons.push(lessonId);
+                saveState();
+                showToast('অভিনন্দন! পাঠটি সম্পন্ন হিসেবে সেভ হয়েছে।');
+                renderLessonPlayerState();
+            } else {
+                showToast('এই পাঠটি ইতোমধ্যে সম্পন্ন চিহ্নিত করা আছে।', false);
+            }
+        }
+
+        function toggleSimulatedVideo() {
+            isVideoPlaying = !isVideoPlaying;
+            const icon = document.getElementById('video-play-icon');
+            const status = document.getElementById('video-status-text');
+            const barWrap = document.getElementById('video-sim-bar-wrap');
+
+            if (isVideoPlaying) {
+                icon.className = 'fa-solid fa-pause text-2xl sm:text-3xl';
+                status.textContent = 'লেকচার সেশন চলছে — নিচের নোটসগুলো মনোযোগ দিয়ে পড়ুন';
+                barWrap.classList.remove('hidden');
+            } else {
+                icon.className = 'fa-solid fa-play text-2xl sm:text-3xl ml-1';
+                status.textContent = 'লেকচার সেশন বিরতি দেওয়া হয়েছে';
+                barWrap.classList.add('hidden');
+            }
+        }
+
+        // Quiz & Exam Portal Logic
+        let activeQuiz = null;
+        let currentQuizQuestionIdx = 0;
+        let userQuizAnswers = [];
+        let quizTimeRemaining = 0;
+        let quizTimerInterval = null;
+
+        function renderQuizFilterTabs() {
+            const container = document.getElementById('quiz-subject-filters');
+            if (!container) return;
+
+            const tabs = [{ id: 'all', name: 'সব কুইজ', icon: 'fa-list-check' }, ...subjectsList];
+            container.innerHTML = tabs.map(tab => {
+                const isActive = selectedQuizCategory === tab.id;
+                return `
+                    <button onclick="filterQuizTopics('${tab.id}')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 ${
+                        isActive
+                            ? 'bg-emerald-600 text-white shadow-sm'
+                            : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-50'
+                    }">
+                        <i class="fa-solid ${tab.icon}"></i>
+                        <span>${tab.name}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function filterQuizTopics(category) {
+            selectedQuizCategory = category;
+            renderQuizFilterTabs();
+            renderQuizTopics();
+        }
+
+        function renderQuizTopics() {
+            const grid = document.getElementById('quiz-topics-grid');
+            if (!grid) return;
+
+            const filteredQuizzes = selectedQuizCategory === 'all'
+                ? quizzesData
+                : quizzesData.filter(q => q.category === selectedQuizCategory);
+
+            const iconBgMap = {
+                emerald: 'bg-emerald-50 text-emerald-600',
+                blue: 'bg-blue-50 text-blue-600',
+                indigo: 'bg-indigo-50 text-indigo-600',
+                amber: 'bg-amber-50 text-amber-600',
+                teal: 'bg-teal-50 text-teal-600',
+                rose: 'bg-rose-50 text-rose-600'
+            };
+
+            grid.innerHTML = filteredQuizzes.map(quiz => {
+                const mins = Math.floor(quiz.timeSeconds / 60);
+                const qCount = quiz.questions.length;
+                return `
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-2xl ${iconBgMap[quiz.color] || 'bg-emerald-50 text-emerald-600'} flex items-center justify-center text-2xl mb-4">
+                                <i class="fa-solid ${quiz.icon}"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-900 mb-1.5">${quiz.title}</h3>
+                            <p class="text-sm text-slate-600 mb-4">${quiz.subtitle}</p>
+                            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold mb-6">
+                                <span>${toBn(qCount)}টি প্রশ্ন</span>
+                                <span>•</span>
+                                <span>${toBn(mins)} মিনিট</span>
+                            </div>
+                        </div>
+
+                        <button onclick="startQuiz('${quiz.id}')" class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-play"></i> পরীক্ষা শুরু করুন
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function resetQuizToSelector() {
+            if (quizTimerInterval) clearInterval(quizTimerInterval);
+            document.getElementById('quiz-selector-screen').classList.remove('hidden');
+            document.getElementById('quiz-active-screen').classList.add('hidden');
+            document.getElementById('quiz-result-screen').classList.add('hidden');
+            renderQuizFilterTabs();
+            renderQuizTopics();
+        }
+
+        function startQuiz(quizId) {
+            const quiz = quizzesData.find(q => q.id === quizId);
+            if (!quiz) return;
+
+            activeQuiz = quiz;
+            currentQuizQuestionIdx = 0;
+            userQuizAnswers = new Array(quiz.questions.length).fill(null);
+            quizTimeRemaining = quiz.timeSeconds;
+
+            document.getElementById('quiz-selector-screen').classList.add('hidden');
+            document.getElementById('quiz-result-screen').classList.add('hidden');
+            document.getElementById('quiz-active-screen').classList.remove('hidden');
+
+            document.getElementById('active-quiz-title').textContent = quiz.title;
+            document.getElementById('quiz-q-total').textContent = toBn(quiz.questions.length);
+
+            startQuizTimer();
+            renderQuizQuestion();
+        }
+
+        function startQuizTimer() {
+            if (quizTimerInterval) clearInterval(quizTimerInterval);
+            updateTimerDisplay();
+
+            quizTimerInterval = setInterval(() => {
+                quizTimeRemaining--;
+                updateTimerDisplay();
+
+                if (quizTimeRemaining <= 0) {
+                    clearInterval(quizTimerInterval);
+                    showToast('সময় শেষ! উত্তরপত্র স্বয়ংক্রিয়ভাবে জমা দেওয়া হয়েছে।', false);
+                    submitQuiz();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const mins = Math.floor(Math.max(0, quizTimeRemaining) / 60);
+            const secs = Math.max(0, quizTimeRemaining) % 60;
+            const formatted = `${toBn(String(mins).padStart(2, '0'))}:${toBn(String(secs).padStart(2, '0'))}`;
+
+            const timerEl = document.getElementById('quiz-timer-display');
+            const timerBox = document.getElementById('quiz-timer-box');
+            timerEl.textContent = formatted;
+
+            if (quizTimeRemaining <= 30) {
+                timerBox.className = 'px-4 py-2 rounded-xl bg-rose-50 border border-rose-300 text-rose-700 font-bold text-base flex items-center gap-2 animate-pulse';
+            } else {
+                timerBox.className = 'px-4 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 font-bold text-base flex items-center gap-2';
+            }
+        }
+
+        function renderQuizQuestion() {
+            if (!activeQuiz) return;
+            const qObj = activeQuiz.questions[currentQuizQuestionIdx];
+            const total = activeQuiz.questions.length;
+
+            document.getElementById('quiz-q-current').textContent = toBn(currentQuizQuestionIdx + 1);
+            document.getElementById('q-number-badge').textContent = toBn(currentQuizQuestionIdx + 1);
+            document.getElementById('quiz-question-text').textContent = qObj.q;
+
+            const progressPercent = ((currentQuizQuestionIdx + 1) / total) * 100;
+            document.getElementById('quiz-progress-bar').style.width = `${progressPercent}%`;
+
+            const optionLetters = ['ক', 'খ', 'গ', 'ঘ'];
+            const selectedIdx = userQuizAnswers[currentQuizQuestionIdx];
+
+            const optionsContainer = document.getElementById('quiz-options-container');
+            optionsContainer.innerHTML = qObj.options.map((optText, idx) => {
+                const isSelected = selectedIdx === idx;
+                return `
+                    <button onclick="selectQuizOption(${idx})" class="w-full text-left p-4 rounded-2xl border-2 transition-all flex items-center gap-3.5 ${
+                        isSelected
+                            ? 'border-primary-600 bg-primary-50/70 text-primary-950 font-semibold shadow-xs'
+                            : 'border-slate-200 hover:border-primary-300 hover:bg-slate-50 text-slate-700'
+                    }">
+                        <span class="w-8 h-8 rounded-xl flex items-center justify-center font-bold text-sm flex-shrink-0 ${
+                            isSelected ? 'bg-primary-600 text-white' : 'bg-slate-100 text-slate-700'
+                        }">
+                            ${optionLetters[idx]}
+                        </span>
+                        <span class="text-base">${optText}</span>
+                    </button>
+                `;
+            }).join('');
+
+            document.getElementById('quiz-prev-btn').disabled = currentQuizQuestionIdx === 0;
+            const nextBtn = document.getElementById('quiz-next-btn');
+            const submitBtn = document.getElementById('quiz-submit-btn');
+
+            if (currentQuizQuestionIdx === total - 1) {
+                nextBtn.classList.add('hidden');
+                submitBtn.classList.remove('hidden');
+            } else {
+                nextBtn.classList.remove('hidden');
+                submitBtn.classList.add('hidden');
+            }
+        }
+
+        function selectQuizOption(optIdx) {
+            userQuizAnswers[currentQuizQuestionIdx] = optIdx;
+            renderQuizQuestion();
+        }
+
+        function prevQuizQuestion() {
+            if (currentQuizQuestionIdx > 0) {
+                currentQuizQuestionIdx--;
+                renderQuizQuestion();
+            }
+        }
+
+        function nextQuizQuestion() {
+            if (activeQuiz && currentQuizQuestionIdx < activeQuiz.questions.length - 1) {
+                currentQuizQuestionIdx++;
+                renderQuizQuestion();
+            }
+        }
+
+        function submitQuiz() {
+            if (!activeQuiz) return;
+            if (quizTimerInterval) clearInterval(quizTimerInterval);
+
+            const total = activeQuiz.questions.length;
+            let correctCount = 0;
+
+            activeQuiz.questions.forEach((q, idx) => {
+                if (userQuizAnswers[idx] === q.correct) {
+                    correctCount++;
+                }
+            });
+
+            const wrongCount = total - correctCount;
+            const percent = Math.round((correctCount / total) * 100);
+
+            const now = new Date();
+            const dateStr = `${toBn(now.getDate())}/${toBn(now.getMonth() + 1)}/${toBn(now.getFullYear())}`;
+            appState.quizHistory.unshift({
+                quizId: activeQuiz.id,
+                quizTitle: activeQuiz.title,
+                score: correctCount,
+                total: total,
+                percent: percent,
+                date: dateStr
+            });
+            saveState();
+
+            document.getElementById('quiz-active-screen').classList.add('hidden');
+            document.getElementById('quiz-result-screen').classList.remove('hidden');
+
+            document.getElementById('result-quiz-subtitle').textContent = `বিষয়: ${activeQuiz.title}`;
+            document.getElementById('res-score').textContent = `${toBn(correctCount)} / ${toBn(total)}`;
+            document.getElementById('res-correct').textContent = `${toBn(correctCount)}টি`;
+            document.getElementById('res-wrong').textContent = `${toBn(wrongCount)}টি`;
+            document.getElementById('res-percent').textContent = `${toBn(percent)}%`;
+
+            const gradeTitle = document.getElementById('result-grade-title');
+            if (percent >= 80) {
+                gradeTitle.textContent = 'অসাধারণ! চমৎকার ফলাফল (গ্রেড: A+)';
+            } else if (percent >= 60) {
+                gradeTitle.textContent = 'ভালো হয়েছে! আরও অনুশীলন করুন (গ্রেড: A)';
+            } else {
+                gradeTitle.textContent = 'পাঠগুলো আরেকবার পড়ে আবার চেষ্টা করুন';
+            }
+
+            const optionLetters = ['ক', 'খ', 'গ', 'ঘ'];
+            const reviewList = document.getElementById('result-review-list');
+            reviewList.innerHTML = activeQuiz.questions.map((q, idx) => {
+                const userAns = userQuizAnswers[idx];
+                const isCorrect = userAns === q.correct;
+
+                return `
+                    <div class="bg-white rounded-2xl border ${isCorrect ? 'border-emerald-200' : 'border-rose-200'} p-5 sm:p-6 shadow-xs">
+                        <div class="flex items-start justify-between gap-3 mb-3">
+                            <h4 class="font-bold text-slate-900 text-base sm:text-lg">
+                                ${toBn(idx + 1)}. ${q.q}
+                            </h4>
+                            <span class="px-3 py-1 rounded-full text-xs font-bold flex-shrink-0 ${
+                                isCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'
+                            }">
+                                ${isCorrect ? 'সঠিক' : 'ভুল'}
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm mb-3">
+                            <div class="p-3 rounded-xl ${isCorrect ? 'bg-emerald-50 text-emerald-900 border border-emerald-200' : 'bg-rose-50 text-rose-900 border border-rose-200'}">
+                                <strong>আপনার উত্তর:</strong> ${userAns !== null ? `(${optionLetters[userAns]}) ${q.options[userAns]}` : 'উত্তর দেওয়া হয়নি'}
+                            </div>
+                            <div class="p-3 rounded-xl bg-emerald-50 text-emerald-900 border border-emerald-200">
+                                <strong>সঠিক উত্তর:</strong> (${optionLetters[q.correct]}) ${q.options[q.correct]}
+                            </div>
+                        </div>
+
+                        <div class="p-3.5 rounded-xl bg-slate-50 text-slate-700 text-sm border border-slate-100">
+                            <strong class="text-primary-800"><i class="fa-solid fa-lightbulb text-amber-500 mr-1"></i> ব্যাখ্যা:</strong> ${q.explanation}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function retakeCurrentQuiz() {
+            if (activeQuiz) {
+                startQuiz(activeQuiz.id);
+            }
+        }
+
+        // Student Progress Dashboard
+        function renderDashboard() {
+            const totalAllLessons = coursesData.reduce((acc, c) => acc + c.lessons.length, 0);
+            const completedCount = appState.completedLessons.length;
+            const totalQuizzes = appState.quizHistory.length;
+
+            const avgScore = totalQuizzes > 0
+                ? Math.round(appState.quizHistory.reduce((acc, item) => acc + item.percent, 0) / totalQuizzes)
+                : 0;
+
+            document.getElementById('dash-completed-lessons').textContent = `${toBn(completedCount)} / ${toBn(totalAllLessons)}টি`;
+            document.getElementById('dash-total-quizzes').textContent = `${toBn(totalQuizzes)}টি পরীক্ষা`;
+            document.getElementById('dash-avg-score').textContent = `${toBn(avgScore)}%`;
+
+            const courseListEl = document.getElementById('dash-course-progress-list');
+            courseListEl.innerHTML = coursesData.map(course => {
+                const cTotal = course.lessons.length;
+                const cDone = course.lessons.filter(l => appState.completedLessons.includes(l.id)).length;
+                const cPercent = Math.round((cDone / cTotal) * 100);
+
+                return `
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+                        <div class="flex justify-between items-center text-sm font-semibold mb-1.5">
+                            <span class="text-slate-800">${course.title}</span>
+                            <span class="text-primary-700">${toBn(cDone)}/${toBn(cTotal)} (${toBn(cPercent)}%)</span>
+                        </div>
+                        <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+                            <div class="bg-emerald-500 h-2 rounded-full transition-all" style="width: ${cPercent}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const historyListEl = document.getElementById('dash-quiz-history-list');
+            if (appState.quizHistory.length === 0) {
+                historyListEl.innerHTML = `
+                    <div class="text-center py-10 px-4 bg-slate-50 rounded-2xl border border-dashed border-slate-200">
+                        <i class="fa-regular fa-folder-open text-3xl text-slate-400 mb-2"></i>
+                        <p class="text-slate-600 font-medium">এখনো কোনো কুইজে অংশগ্রহণ করা হয়নি।</p>
+                        <button onclick="navigateTo('quiz')" class="mt-3 px-4 py-2 rounded-xl bg-primary-700 text-white text-sm font-semibold">
+                            প্রথম কুইজ দিন
+                        </button>
+                    </div>
+                `;
+            } else {
+                historyListEl.innerHTML = `
+                    <div class="space-y-3 max-h-[380px] overflow-y-auto pr-1">
+                        ${appState.quizHistory.map(item => `
+                            <div class="p-4 rounded-xl border border-slate-200 flex items-center justify-between gap-4 hover:bg-slate-50 transition-colors">
+                                <div>
+                                    <h4 class="font-bold text-slate-900">${item.quizTitle}</h4>
+                                    <span class="text-xs text-slate-500">তারিখ: ${item.date}</span>
+                                </div>
+                                <div class="text-right">
+                                    <span class="inline-block px-3 py-1 rounded-full text-xs font-bold ${
+                                        item.percent >= 80 ? 'bg-emerald-100 text-emerald-800' :
+                                        item.percent >= 50 ? 'bg-blue-100 text-blue-800' : 'bg-rose-100 text-rose-800'
+                                    }">
+                                        স্কোর: ${toBn(item.score)}/${toBn(item.total)} (${toBn(item.percent)}%)
+                                    </span>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+        }
+
+        function clearStudentProgress() {
+            appState = { completedLessons: [], quizHistory: [] };
+            saveState();
+            renderDashboard();
+            renderHomeFeaturedCourses();
+            showToast('শিক্ষার্থীর অগ্রগতি ও কুইজ ফলাফল রিসেট করা হয়েছে।', false);
+        }
+
+        // Initial render on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            loadState();
+            renderHomeMetrics();
+            renderHomeSubjectPills();
+            renderHomeFeaturedCourses();
+            renderCourseFilterTabs();
+            renderCoursesGrid('all');
+            renderQuizFilterTabs();
+            renderQuizTopics();
+        });
+    </script>
+</body>
+</html>
