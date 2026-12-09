@@ -1,0 +1,3 @@
+[build]
+  command = "mkdir -p dist && cp -- 'শিক্ষাঙ্গন - অনলাইন কোর্স ও কুইজ পোর্টাল.html' dist/index.html"
+  publish = "dist"
